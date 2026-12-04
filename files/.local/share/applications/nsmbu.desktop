@@ -1,9 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=NSMBU
-Comment=New Super Mario Bros. U, native PC port
-Exec="/home/ataurinesber/.local/share/nsmbu/play.sh"
-Path=/home/ataurinesber/.local/share/nsmbu
-Terminal=false
-Categories=Game;
-Icon=/home/ataurinesber/.local/share/nsmbu/nsmbu.png

@@ -1,5 +1,0 @@
-cursor.appimage
-github_copilot.appimage
-Liner-2.2.0.AppImage
-liner.appimage
-quiverlauncher.appimage

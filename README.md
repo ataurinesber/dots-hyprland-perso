@@ -13,9 +13,11 @@ cd ~/dots-hyprland-perso && ./install.sh
 
 Le script :
 1. installe end-4 à la même version que celle sauvegardée (`end4-commit.txt`) ;
-2. installe **seulement les logiciels qui manquent** : ceux dont la config a besoin (`packages.txt`), puis, si tu dis oui, tous les autres logiciels de l'ancien PC (`packages/` : dépôts officiels, AUR, Flatpak, outils uv). La liste est mise à jour automatiquement ;
-3. remet toute la config par-dessus (l'ancienne est sauvegardée avant) : barre, menu d'extinction, widgets et leur placement auto, compteur FPS, raccourcis, transparences, thèmes ;
-4. configure Zen, SDDM, Spotify (Spicetify), réactive tes services utilisateur, et liste les AppImages à retélécharger.
+2. installe **seulement les logiciels importants qui manquent** : Zen, Mailspring, Discord, kitty, Claude, JetBrains Toolbox, VS Code (Flatpak) et ce dont la config a besoin. Liste : `packages.txt` et `flatpaks.txt` (une ligne par logiciel) ;
+3. remet toute la config par-dessus (l'ancienne est sauvegardée avant) : barre, menu d'accueil, menu d'extinction, widgets et leur placement auto, compteur FPS, raccourcis, transparences, thèmes, scripts perso ;
+4. réinstalle les extensions VS Code, configure Zen, SDDM, Spotify (Spicetify) et réactive tes services utilisateur.
+
+À refaire à la main : te reconnecter dans Mailspring, Discord, Claude et JetBrains Toolbox (les identifiants ne sont jamais sauvegardés).
 
 ## Ce qui est sauvegardé
 
@@ -31,8 +33,8 @@ Le script :
 | Fonds d'écran | `files/Images/Wallpaper` |
 | Scripts perso (manettes, Bluetooth…) | `files/.local/bin` |
 | Services utilisateur (manettes, rclone, nettoyage) | `files/.config/systemd/user` |
-| Raccourcis d'applis | `files/.local/share/applications` |
-| Liste de tous les logiciels | `packages/` |
+| VS Code : réglages, snippets, extensions | `files/.var/app/com.visualstudio.code/…`, `packages/vscode-extensions.txt` |
+| Discord, Claude (réglages, sans identifiants) | `files/.config/discord`, `files/.config/Claude`, `files/.claude` |
 | Zen Browser (transparence, couleurs) | `zen/` |
 | Écran de connexion SDDM en Wayland | `system/` |
 

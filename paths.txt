@@ -15,7 +15,6 @@
 Images/Wallpaper
 .config/starship.toml
 .config/systemd/user
-.local/share/applications
 .local/bin/bazzite-controller-detect.py
 .local/bin/bazzite-controller-status
 .local/bin/bazzite-eden-reset-controllers.py
@@ -25,3 +24,11 @@ Images/Wallpaper
 .local/bin/bluetooth-always-on.sh
 .local/bin/dusklight-ngc-gyro
 .local/bin/nso-gc-after-gamescope.sh
+.local/share/applications/paroles.desktop
+# Configs des logiciels importants
+.var/app/com.visualstudio.code/config/Code/User/settings.json
+.var/app/com.visualstudio.code/config/Code/User/snippets
+.config/discord/settings.json
+.config/Claude/claude_desktop_config.json
+.claude/CLAUDE.md
+.claude/settings.json

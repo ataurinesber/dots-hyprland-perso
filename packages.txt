@@ -1,10 +1,18 @@
-# Paquets en plus de ceux d'end-4 (installés avec yay --needed)
+# Logiciels installés par install.sh (seulement s'ils manquent). Ajoute une ligne pour en ajouter un.
+
+# Logiciels importants
+zen-browser-bin
+mailspring-bin
+discord
 kitty
+claude-desktop
+jetbrains-toolbox
+
+# Nécessaires à la config (widgets, visualiseur, Spotify, paroles, terminal)
 cava
 playerctl
 spotify-launcher
 spicetify-cli
-zen-browser-bin
 uv
 fastfetch
 eza
@@ -14,4 +22,5 @@ grim
 imagemagick
 rsync
 libnotify
+flatpak
 ttf-jetbrains-mono-nerd

@@ -1,9 +1,0 @@
-[Desktop Entry]
-Name=Super Mario 3D Land
-Comment=Portage natif PC de Super Mario 3D Land
-Exec=/home/ataurinesber/Games/SM3DL/dist/linux-x64/SuperMario3DLandRecompiled
-Path=/home/ataurinesber/Games/SM3DL/dist/linux-x64
-Icon=applications-games
-Terminal=false
-Type=Application
-Categories=Game;

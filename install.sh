@@ -27,30 +27,13 @@ git -C "$END4_DIR" fetch --quiet origin
 git -C "$END4_DIR" checkout --quiet "$(cat end4-commit.txt)"
 (cd "$END4_DIR" && ./setup install)
 
-step "3/9 Logiciels (seulement ceux qui manquent)"
+step "3/9 Logiciels importants (seulement ceux qui manquent)"
 list() { [ -f "$1" ] && grep -vE '^\s*(#|$)' "$1" || true; }
-# Indispensables à la config (widgets, Spotify, paroles…) : toujours
 yay -S --needed $(list packages.txt)
-
-# Tous les autres logiciels de l'ancien PC
-natifs="$(comm -12 <(list packages/natifs.txt | sort -u) <(pacman -Slq | sort -u))"          # dispo dans les dépôts
-absents="$(comm -23 <(list packages/natifs.txt | sort -u) <(pacman -Slq | sort -u))"         # ex. paquets EndeavourOS
-aur="$(list packages/aur.txt | grep -vE '^(illogical-impulse-|yay)')"                       # end-4 gère les siens
-flat="$(list packages/flatpak.txt)"
-uvt="$(list packages/uv-tools.txt)"
-manquants() { local n=0 p; for p in $1; do pacman -Qq "$p" >/dev/null 2>&1 || n=$((n+1)); done; echo $n; }
-echo "Logiciels de l'ancien PC absents ici : $(manquants "$natifs") des dépôts, $(manquants "$aur") de l'AUR, $(echo "$flat" | grep -c . || true) Flatpak à vérifier, $(echo "$uvt" | grep -c . || true) outils uv."
-if ask "Les installer ?"; then
-    [ -n "$natifs" ] && sudo pacman -S --needed $natifs
-    [ -n "$aur" ] && yay -S --needed $aur
-    if [ -n "$flat" ]; then
-        command -v flatpak >/dev/null || sudo pacman -S --needed flatpak
-        flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-        for app in $flat; do flatpak info "$app" >/dev/null 2>&1 || flatpak install -y --user flathub "$app" || echo "Flatpak introuvable : $app"; done
-    fi
-    for t in $uvt; do uv tool list 2>/dev/null | grep -q "^$t " || uv tool install "$t" || echo "Outil uv non installé : $t"; done
-fi
-[ -n "$absents" ] && echo "Pas dans les dépôts Arch (normal si propres à EndeavourOS), ignorés : $(echo $absents)"
+flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+for app in $(list flatpaks.txt); do
+    flatpak info "$app" >/dev/null 2>&1 || flatpak install -y --user flathub "$app"
+done
 
 step "4/9 Fichiers perso (l'existant est sauvegardé avant d'être remplacé)"
 backup="$HOME/.config/dots-perso-sauvegarde-$(date +%F-%H%M)"
@@ -69,6 +52,12 @@ if [ "$HOME" != "$OLD_HOME" ]; then
         | xargs -r sed -i "s#$OLD_HOME#$HOME#g"
 fi
 echo "Ancienne config sauvegardée dans : $backup"
+if [ -s packages/vscode-extensions.txt ] && flatpak info com.visualstudio.code >/dev/null 2>&1; then
+    echo "Extensions VS Code…"
+    while IFS= read -r ext; do
+        flatpak run --command=code com.visualstudio.code --install-extension "$ext" >/dev/null 2>&1 || echo "extension non installée : $ext"
+    done < packages/vscode-extensions.txt
+fi
 
 step "5/9 Zen Browser (transparence + couleurs du thème)"
 zen_ini="$HOME/.config/zen/profiles.ini"
@@ -119,12 +108,7 @@ cp systemd/dots-sync.timer "$HOME/.config/systemd/user/"
 systemctl --user daemon-reload
 systemctl --user enable --now dots-sync.timer
 
-if [ -s packages/appimages.txt ]; then
-    echo
-    echo "AppImages à retélécharger à la main dans ~/AppImages (trop grosses pour GitHub) :"
-    sed 's/^/  - /' packages/appimages.txt
-fi
-
 echo
 echo "Terminé ! Redémarre (ou déconnecte-toi) puis choisis Hyprland."
+echo "À refaire à la main : te connecter dans Mailspring, Discord, Claude et JetBrains Toolbox (identifiants non sauvegardés)."
 echo "Change de fond d'écran une fois (Super+Ctrl+T) pour régénérer les couleurs du thème."
