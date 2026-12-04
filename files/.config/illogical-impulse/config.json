@@ -79,10 +79,10 @@
             "widgetsFactor": 1.2,
             "workspaceZoom": 1
         },
-        "randomCustomTheme": "rukia",
+        "randomCustomTheme": "Bayonne",
         "randomTheme": "custom",
         "thumbnailPath": "",
-        "wallpaperPath": "/home/ataurinesber/Images/Wallpaper/Montagnes__dessin_-20261202-192344.jpg",
+        "wallpaperPath": "/home/ataurinesber/Images/Wallpaper/alpes-20261204-204232.png",
         "widgets": {
             "calendar": {
                 "cardShape": "arrondi",
@@ -129,12 +129,12 @@
                     "enable": true,
                     "text": ""
                 },
-                "scale": 1,
+                "scale": 0.85,
                 "showOnlyWhenLocked": false,
                 "style": "digital",
                 "styleLocked": "digital",
                 "x": 24,
-                "y": 713
+                "y": 60
             },
             "media": {
                 "cardShape": "arrondi",
@@ -168,17 +168,17 @@
                 "cardStyle": "verre",
                 "enable": true,
                 "placementStrategy": "free",
-                "scale": 1,
-                "x": 1598,
-                "y": 740
+                "scale": 0.95,
+                "x": 751,
+                "y": 60
             },
             "sysinfo": {
                 "cardShape": "arrondi",
                 "cardStyle": "verre",
                 "enable": true,
                 "placementStrategy": "free",
-                "scale": 1,
-                "x": 24,
+                "scale": 0.9,
+                "x": 439,
                 "y": 60
             },
             "tasks": {
@@ -222,13 +222,13 @@
                 "cardStyle": "verre",
                 "enable": true,
                 "placementStrategy": "free",
-                "scale": 1,
-                "x": 24,
-                "y": 463
+                "scale": 0.85,
+                "x": 1641,
+                "y": 60
             }
         },
         "widgetsAutoPlace": true,
-        "widgetsAutoScale": true
+        "widgetsAutoScale": false
     },
     "bar": {
         "autoHide": {
@@ -337,7 +337,8 @@
             "zen",
             "kitty",
             "discord",
-            "com.valvesoftware.Steam"
+            "com.valvesoftware.Steam",
+            "spotify"
         ],
         "pinnedOnStartup": true
     },
