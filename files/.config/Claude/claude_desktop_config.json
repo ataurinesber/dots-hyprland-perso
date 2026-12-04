@@ -116,7 +116,8 @@
       "epitaxy-transcript-links-in-preview": false,
       "epitaxy-transcript-links-chooser-seen": true,
       "epitaxy.lateViewDefault": false,
-      "epitaxy-auto-mode-denial-count.fadecb6a-1305-409f-ab69-f0063a20fbd8": 1
+      "epitaxy-auto-mode-denial-count.fadecb6a-1305-409f-ab69-f0063a20fbd8": 1,
+      "autoResumeRateLimit.fadecb6a-1305-409f-ab69-f0063a20fbd8": {}
     }
   }
 }

@@ -79,10 +79,10 @@
             "widgetsFactor": 1.2,
             "workspaceZoom": 1
         },
-        "randomCustomTheme": "Bayonne",
+        "randomCustomTheme": "cyberpunk edgerunner",
         "randomTheme": "custom",
         "thumbnailPath": "",
-        "wallpaperPath": "/home/ataurinesber/Images/Wallpaper/alpes-20261204-204232.png",
+        "wallpaperPath": "/home/ataurinesber/Images/Wallpaper/alpes-20261204-204216.jpg",
         "widgets": {
             "calendar": {
                 "cardShape": "arrondi",
@@ -129,11 +129,11 @@
                     "enable": true,
                     "text": ""
                 },
-                "scale": 0.85,
+                "scale": 1,
                 "showOnlyWhenLocked": false,
                 "style": "digital",
                 "styleLocked": "digital",
-                "x": 24,
+                "x": 1433,
                 "y": 60
             },
             "media": {
@@ -141,9 +141,9 @@
                 "cardStyle": "plein",
                 "enable": false,
                 "placementStrategy": "free",
-                "scale": 1,
-                "x": 58.59765625,
-                "y": 53.4296875
+                "scale": 1.1,
+                "x": 483,
+                "y": 60
             },
             "network": {
                 "cardShape": "arrondi",
@@ -168,8 +168,8 @@
                 "cardStyle": "verre",
                 "enable": true,
                 "placementStrategy": "free",
-                "scale": 0.95,
-                "x": 751,
+                "scale": 1,
+                "x": 24,
                 "y": 60
             },
             "sysinfo": {
@@ -177,8 +177,8 @@
                 "cardStyle": "verre",
                 "enable": true,
                 "placementStrategy": "free",
-                "scale": 0.9,
-                "x": 439,
+                "scale": 1,
+                "x": 1089,
                 "y": 60
             },
             "tasks": {
@@ -222,13 +222,13 @@
                 "cardStyle": "verre",
                 "enable": true,
                 "placementStrategy": "free",
-                "scale": 0.85,
-                "x": 1641,
+                "scale": 1,
+                "x": 765,
                 "y": 60
             }
         },
         "widgetsAutoPlace": true,
-        "widgetsAutoScale": false
+        "widgetsAutoScale": true
     },
     "bar": {
         "autoHide": {
@@ -306,8 +306,8 @@
     },
     "cheatsheet": {
         "fontSize": {
-            "comment": 12,
-            "key": 12
+            "comment": 16,
+            "key": 14
         },
         "splitButtons": false,
         "superKey": "󰣇",
@@ -338,6 +338,7 @@
             "kitty",
             "discord",
             "com.valvesoftware.Steam",
+            "org.gnome.software",
             "spotify"
         ],
         "pinnedOnStartup": true
@@ -385,7 +386,7 @@
     "lock": {
         "blur": {
             "enable": true,
-            "extraZoom": 1.05,
+            "extraZoom": 1.01,
             "radius": 45
         },
         "centerClock": true,
@@ -695,7 +696,7 @@
     "workSafety": {
         "enable": {
             "clipboard": false,
-            "wallpaper": false
+            "wallpaper": true
         },
         "triggerCondition": {
             "fileKeywords": [
