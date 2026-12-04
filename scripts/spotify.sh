@@ -9,7 +9,10 @@ SPOTIFY_DIR="$HOME/.local/share/spotify-launcher/install/usr/share/spotify"
 PREFS="$HOME/.config/spotify/prefs"
 
 echo "== Logiciels (seulement s'ils manquent)"
-yay -S --needed spotify-launcher spicetify-cli
+if ! yay -S --needed --answerclean None --answerdiff None --removemake spotify-launcher spicetify-cli; then
+    echo "Échec de l'installation. Souvent, la liste des paquets est trop ancienne : lance « sudo pacman -Syu » puis relance ce script."
+    exit 1
+fi
 command -v lyricsooo >/dev/null || uv tool install lyrics-tool==0.2.4
 
 echo "== Premier lancement de Spotify (téléchargement + connexion)"
