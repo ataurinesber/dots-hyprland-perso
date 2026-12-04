@@ -1,0 +1,16 @@
+# Chemins sauvegardés (relatifs au dossier personnel). Une ligne = un fichier ou un dossier.
+# Utilisé par sync.sh (PC -> dépôt) et install.sh (dépôt -> PC).
+.config/quickshell/ii
+.config/hypr
+.config/illogical-impulse/config.json
+.config/matugen
+.config/kitty
+.config/fish/config.fish
+.config/fish/conf.d
+.config/fish/functions
+.config/fastfetch
+.config/spicetify/Themes/Matugen
+.config/spicetify/Extensions/adblock.js
+.local/bin/paroles
+.local/share/applications/paroles.desktop
+Images/Wallpaper

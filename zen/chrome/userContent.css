@@ -1,0 +1,10 @@
+/* Enlève le fond principal des sites. Les blocs qui ont leur propre couleur restent opaques.
+   Exception : les sites où tu as désactivé la transparence (Alt+Maj+O ou menu Tampermonkey,
+   script « Zen : fond opaque par site »), qui reçoivent la classe .zen-opaque. */
+html:not(.zen-opaque), html:not(.zen-opaque) body {
+  background: transparent !important;
+}
+/* Site opaque : fond normal du navigateur si le site n'en définit pas (règle non !important, le site garde la main) */
+html.zen-opaque {
+  background-color: Canvas;
+}

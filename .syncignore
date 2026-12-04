@@ -1,0 +1,6 @@
+# Jamais copié dans le dépôt
+*.bak
+*.pyc
+__pycache__/
+.venv/
+fish_variables

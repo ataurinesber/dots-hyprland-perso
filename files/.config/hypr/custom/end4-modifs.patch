@@ -1,0 +1,903 @@
+diff -ruN /home/ataurinesber/.cache/dots-hyprland/dots/.config/quickshell/ii/modules/ii/background/widgets/weather/WeatherWidget.qml ii/modules/ii/background/widgets/weather/WeatherWidget.qml
+--- /home/ataurinesber/.cache/dots-hyprland/dots/.config/quickshell/ii/modules/ii/background/widgets/weather/WeatherWidget.qml	2026-11-30 10:40:41.364195260 +0100
++++ ii/modules/ii/background/widgets/weather/WeatherWidget.qml	2026-11-30 11:54:59.029898059 +0100
+@@ -11,6 +11,7 @@
+     id: root
+ 
+     configEntryName: "weather"
++    visibleWhenLocked: true // météo aussi sur l'écran de verrouillage
+ 
+     implicitHeight: backgroundShape.implicitHeight
+     implicitWidth: backgroundShape.implicitWidth
+diff -ruN /home/ataurinesber/.cache/dots-hyprland/dots/.config/quickshell/ii/modules/ii/bar/Resource.qml ii/modules/ii/bar/Resource.qml
+--- /home/ataurinesber/.cache/dots-hyprland/dots/.config/quickshell/ii/modules/ii/bar/Resource.qml	2026-11-30 10:40:41.364434068 +0100
++++ ii/modules/ii/bar/Resource.qml	2026-11-30 11:37:27.305685444 +0100
+@@ -8,6 +8,7 @@
+     required property string iconName
+     required property double percentage
+     property int warningThreshold: 100
++    property string label: "" // texte affiché à la place du pourcentage (ex. « 114 Go »)
+     property bool shown: true
+     clip: true
+     visible: width > 0 && height > 0
+@@ -56,7 +57,7 @@
+ 
+             TextMetrics {
+                 id: fullPercentageTextMetrics
+-                text: "100"
++                text: root.label !== "" ? root.label : "100"
+                 font.pixelSize: Appearance.font.pixelSize.small
+             }
+ 
+@@ -65,7 +66,7 @@
+                 anchors.centerIn: parent
+                 color: Appearance.colors.colOnLayer1
+                 font.pixelSize: Appearance.font.pixelSize.small
+-                text: `${Math.round(percentage * 100).toString()}`
++                text: root.label !== "" ? root.label : `${Math.round(percentage * 100).toString()}`
+             }
+         }
+ 
+diff -ruN /home/ataurinesber/.cache/dots-hyprland/dots/.config/quickshell/ii/modules/ii/bar/Resources.qml ii/modules/ii/bar/Resources.qml
+--- /home/ataurinesber/.cache/dots-hyprland/dots/.config/quickshell/ii/modules/ii/bar/Resources.qml	2026-11-30 10:40:41.364434068 +0100
++++ ii/modules/ii/bar/Resources.qml	2026-11-30 11:37:32.517003455 +0100
+@@ -2,6 +2,7 @@
+ import qs.services
+ import QtQuick
+ import QtQuick.Layouts
++import Quickshell.Io
+ 
+ MouseArea {
+     id: root
+@@ -45,6 +46,33 @@
+             warningThreshold: Config.options.bar.resources.cpuWarningThreshold
+         }
+ 
++        // Disque (/) : anneau = % utilisé, texte = Go utilisés
++        Resource {
++            id: diskResource
++            property real usedBytes: 0
++            property real totalBytes: 1
++            iconName: "hard_drive"
++            percentage: usedBytes / totalBytes
++            label: `${Math.round(usedBytes / 1073741824)} Go` // Gio, comme df -h et Dolphin
++            Layout.leftMargin: 6
++            warningThreshold: 90
++        }
++
++    }
++
++    Process {
++        id: diskProc
++        command: ["df", "-B1", "--output=used,size", "/"]
++        stdout: StdioCollector {
++            onStreamFinished: {
++                const v = text.trim().split("\n").pop().trim().split(/\s+/).map(Number)
++                if (v.length === 2 && v[1] > 0) { diskResource.usedBytes = v[0]; diskResource.totalBytes = v[1] }
++            }
++        }
++    }
++    Timer {
++        interval: 30000; running: true; repeat: true; triggeredOnStart: true
++        onTriggered: diskProc.running = true
+     }
+ 
+     ResourcesPopup {
+diff -ruN /home/ataurinesber/.cache/dots-hyprland/dots/.config/quickshell/ii/modules/ii/lock/LockSurface.qml ii/modules/ii/lock/LockSurface.qml
+--- /home/ataurinesber/.cache/dots-hyprland/dots/.config/quickshell/ii/modules/ii/lock/LockSurface.qml	2026-11-30 10:40:41.366509249 +0100
++++ ii/modules/ii/lock/LockSurface.qml	2026-11-30 11:54:59.030033040 +0100
+@@ -373,4 +373,19 @@
+             color: pair.color
+         }
+     }
++
++    // Petite Herta « kuru kuru » posée sur la barre du mot de passe (GIF transparent, sans bordure)
++    AnimatedImage {
++        id: lockMascot
++        source: "file://" + Directories.shellConfig + "/herta-kurukuru.gif"
++        width: 150; height: 150
++        fillMode: Image.PreserveAspectFit
++        smooth: true
++        playing: visible
++        anchors {
++            horizontalCenter: mainIsland.horizontalCenter
++            bottom: mainIsland.top
++            bottomMargin: -6
++        }
++    }
+ }
+diff -ruN /home/ataurinesber/.cache/dots-hyprland/dots/.config/quickshell/ii/modules/ii/sidebarLeft/pinterest/pinterest.js ii/modules/ii/sidebarLeft/pinterest/pinterest.js
+--- /home/ataurinesber/.cache/dots-hyprland/dots/.config/quickshell/ii/modules/ii/sidebarLeft/pinterest/pinterest.js	1970-01-01 01:00:00.000000000 +0100
++++ ii/modules/ii/sidebarLeft/pinterest/pinterest.js	2026-11-30 12:28:07.005039269 +0100
+@@ -0,0 +1,52 @@
++.pragma library
++// Lecture des flux RSS publics de Pinterest (25 dernières épingles par flux, pas besoin de compte/API).
++
++function cleanUser(u) { return (u || "").trim().replace(/^@/, "").replace(/[^A-Za-z0-9_.-]/g, "") }
++
++// "Mon Tableau Déco" -> "mon-tableau-deco" ; accepte aussi une URL de tableau collée
++function cleanBoard(b) {
++    b = (b || "").trim()
++    const m = b.match(/pinterest\.[a-z.]+\/[^\/]+\/([^\/?#]+)/i)
++    if (m) b = m[1]
++    return b.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
++            .replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "")
++}
++
++function feedUrl(user, board) {
++    const u = cleanUser(user), b = cleanBoard(board)
++    if (!u) return ""
++    return "https://www.pinterest.com/" + u + "/" + (b ? b + ".rss" : "feed.rss")
++}
++
++function decode(s) {
++    return s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
++            .replace(/&#39;/g, "'").replace(/&amp;/g, "&")
++}
++
++// -> [{ link, image, title }]
++function parseRss(xml) {
++    const out = []
++    const items = (xml || "").match(/<item>[\s\S]*?<\/item>/g) || []
++    for (const it of items) {
++        const link = ((it.match(/<link>([^<]+)<\/link>/) || [])[1] || "").trim()
++        const desc = decode((it.match(/<description>([\s\S]*?)<\/description>/) || [])[1] || "")
++        let image = (desc.match(/<img src="([^"]+)"/) || [])[1] || ""
++        if (!image) continue
++        image = image.replace(/\/(236x|170x|75x75_RS)\//, "/474x/") // meilleure qualité
++        const title = decode(((it.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "").trim())
++        out.push({ link: link, image: image, title: title })
++    }
++    return out
++}
++
++// Image en taille originale (et 736x en secours si l'original n'existe pas)
++function fullSizeUrls(image) {
++    return [image.replace(/\/\d+x(\d+)?(_RS)?\//, "/originals/"), image.replace(/\/\d+x(\d+)?(_RS)?\//, "/736x/")]
++}
++
++// "pinterest-<id de l'épingle>.<ext>"
++function fileName(pin) {
++    const id = (pin.link.match(/\/pin\/(\d+)/) || [])[1] || String(Date.now())
++    const ext = (pin.image.match(/\.(jpe?g|png|gif|webp)(\?|$)/i) || [])[1] || "jpg"
++    return "pinterest-" + id + "." + ext.toLowerCase()
++}
+diff -ruN /home/ataurinesber/.cache/dots-hyprland/dots/.config/quickshell/ii/modules/ii/sidebarLeft/Pinterest.qml ii/modules/ii/sidebarLeft/Pinterest.qml
+--- /home/ataurinesber/.cache/dots-hyprland/dots/.config/quickshell/ii/modules/ii/sidebarLeft/Pinterest.qml	1970-01-01 01:00:00.000000000 +0100
++++ ii/modules/ii/sidebarLeft/Pinterest.qml	2026-11-30 12:28:21.875731140 +0100
+@@ -0,0 +1,197 @@
++import qs.services
++import qs.modules.common
++import qs.modules.common.widgets
++import QtQuick
++import QtQuick.Layouts
++import Qt5Compat.GraphicalEffects
++import Quickshell
++import Quickshell.Io
++import "pinterest/pinterest.js" as Pin
++
++// Onglet Pinterest : affiche les dernières épingles enregistrées (profil ou tableau public) via le flux RSS.
++// shortcut: le RSS ne donne que les 25 dernières épingles et seulement les tableaux publics ; pour plus, il faudrait l'API Pinterest (compte développeur).
++Item {
++    id: root
++    property string username: ""
++    property string board: ""
++    property var pins: []
++    property string status: ""
++    property bool loading: false
++    readonly property string settingsPath: Directories.shellConfig + "/pinterest.json"
++
++    function refresh() {
++        const url = Pin.feedUrl(root.username, root.board)
++        if (!url) { root.pins = []; root.status = "Entre ton nom d'utilisateur Pinterest ci-dessus."; return }
++        root.loading = true
++        root.status = "Chargement…"
++        fetchProc.command = ["curl", "-sSL", "--max-time", "15", "-A", "Mozilla/5.0", url]
++        fetchProc.running = true
++    }
++
++    // Télécharge l'image en taille originale dans ~/Images/Pinterest (notification à la fin)
++    function download(pin) {
++        const urls = Pin.fullSizeUrls(pin.image)
++        Quickshell.execDetached(["bash", "-c",
++            'd="$(xdg-user-dir PICTURES 2>/dev/null || echo "$HOME/Images")/Pinterest"; mkdir -p "$d"; f="$d/$3"; '
++            + 'if curl -fsSL -A Mozilla/5.0 --max-time 30 -o "$f" "$1" || curl -fsSL -A Mozilla/5.0 --max-time 30 -o "$f" "$2"; '
++            + 'then notify-send -a Pinterest -i "$f" "Image enregistrée" "$f"; '
++            + 'else rm -f "$f"; notify-send -a Pinterest "Échec du téléchargement" "$1"; fi',
++            "_", urls[0], urls[1], Pin.fileName(pin)])
++    }
++
++    function save() {
++        settingsFile.setText(JSON.stringify({ username: Pin.cleanUser(root.username), board: root.board.trim() }, null, 2))
++    }
++
++    FileView {
++        id: settingsFile
++        path: root.settingsPath
++        onLoaded: {
++            try {
++                const s = JSON.parse(text())
++                root.username = s.username ?? ""
++                root.board = s.board ?? ""
++            } catch (e) {}
++            userField.text = root.username
++            boardField.text = root.board
++            root.refresh()
++        }
++        onLoadFailed: root.refresh()
++    }
++
++    Process {
++        id: fetchProc
++        stdout: StdioCollector {
++            onStreamFinished: {
++                root.loading = false
++                root.pins = Pin.parseRss(text)
++                root.status = root.pins.length > 0 ? ""
++                    : "Aucune épingle trouvée. Vérifie le nom d'utilisateur, et que le tableau est public."
++            }
++        }
++        onExited: (code) => {
++            if (code !== 0) { root.loading = false; root.status = "Pas de connexion à Pinterest (code " + code + ")." }
++        }
++    }
++
++    ColumnLayout {
++        anchors.fill: parent
++        anchors.margins: 8
++        spacing: 8
++
++        RowLayout {
++            Layout.fillWidth: true
++            spacing: 6
++            MaterialTextField {
++                id: userField
++                Layout.fillWidth: true
++                placeholderText: "Utilisateur"
++                onAccepted: { root.username = text; root.save(); root.refresh() }
++            }
++            MaterialTextField {
++                id: boardField
++                Layout.fillWidth: true
++                placeholderText: "Tableau (vide = tout)"
++                onAccepted: { root.username = userField.text; root.board = text; root.save(); root.refresh() }
++            }
++            RippleButton {
++                implicitWidth: 40; implicitHeight: 40
++                buttonRadius: Appearance.rounding.full
++                onClicked: { root.username = userField.text; root.board = boardField.text; root.save(); root.refresh() }
++                contentItem: MaterialSymbol {
++                    anchors.centerIn: parent
++                    horizontalAlignment: Text.AlignHCenter
++                    text: "refresh"
++                    iconSize: Appearance.font.pixelSize.larger
++                    color: Appearance.colors.colOnLayer1
++                }
++                StyledToolTip { text: "Actualiser" }
++            }
++        }
++
++        StyledText {
++            Layout.fillWidth: true
++            visible: root.status !== ""
++            text: root.status
++            wrapMode: Text.Wrap
++            horizontalAlignment: Text.AlignHCenter
++            color: Appearance.colors.colSubtext
++        }
++
++        GridView {
++            id: grid
++            Layout.fillWidth: true
++            Layout.fillHeight: true
++            clip: true
++            model: root.pins
++            cellWidth: width / 2
++            cellHeight: cellWidth * 1.35
++            boundsBehavior: Flickable.StopAtBounds
++
++            delegate: Item {
++                required property var modelData
++                width: grid.cellWidth
++                height: grid.cellHeight
++
++                Item {
++                    id: card
++                    anchors.fill: parent
++                    anchors.margins: 4
++                    layer.enabled: true
++                    layer.effect: OpacityMask {
++                        maskSource: Rectangle { width: card.width; height: card.height; radius: Appearance.rounding.normal }
++                    }
++
++                    Rectangle { anchors.fill: parent; color: Appearance.colors.colLayer2 }
++                    Image {
++                        anchors.fill: parent
++                        source: modelData.image
++                        fillMode: Image.PreserveAspectCrop
++                        asynchronous: true
++                        cache: true
++                        sourceSize.width: 474
++                    }
++                    MouseArea {
++                        id: pinMouse
++                        anchors.fill: parent
++                        hoverEnabled: true
++                        cursorShape: Qt.PointingHandCursor
++                        acceptedButtons: Qt.LeftButton | Qt.RightButton
++                        onClicked: (mouse) => {
++                            if (mouse.button === Qt.RightButton) root.download(modelData) // clic droit = télécharger
++                            else Qt.openUrlExternally(modelData.link)
++                        }
++                    }
++                    Rectangle {
++                        anchors.fill: parent
++                        color: "black"
++                        opacity: pinMouse.containsMouse ? 0.15 : 0
++                        Behavior on opacity { NumberAnimation { duration: 120 } }
++                    }
++                    // Bouton télécharger (visible au survol)
++                    Rectangle {
++                        anchors { right: parent.right; bottom: parent.bottom; margins: 6 }
++                        width: 32; height: 32; radius: 16
++                        color: dlMouse.containsMouse ? Appearance.colors.colPrimary : Appearance.colors.colPrimaryContainer
++                        opacity: (pinMouse.containsMouse || dlMouse.containsMouse) ? 1 : 0
++                        Behavior on opacity { NumberAnimation { duration: 120 } }
++                        MaterialSymbol {
++                            anchors.centerIn: parent
++                            text: "download"
++                            iconSize: Appearance.font.pixelSize.larger
++                            color: dlMouse.containsMouse ? Appearance.colors.colOnPrimary : Appearance.colors.colOnPrimaryContainer
++                        }
++                        MouseArea {
++                            id: dlMouse
++                            anchors.fill: parent
++                            hoverEnabled: true
++                            cursorShape: Qt.PointingHandCursor
++                            onClicked: root.download(modelData)
++                        }
++                    }
++                }
++                StyledToolTip { text: modelData.title; extraVisibleCondition: pinMouse.containsMouse && modelData.title !== "" }
++            }
++        }
++    }
++}
+diff -ruN /home/ataurinesber/.cache/dots-hyprland/dots/.config/quickshell/ii/modules/ii/sidebarLeft/SidebarLeftContent.qml ii/modules/ii/sidebarLeft/SidebarLeftContent.qml
+--- /home/ataurinesber/.cache/dots-hyprland/dots/.config/quickshell/ii/modules/ii/sidebarLeft/SidebarLeftContent.qml	2026-11-30 10:40:41.369682362 +0100
++++ ii/modules/ii/sidebarLeft/SidebarLeftContent.qml	2026-11-30 12:25:07.954831167 +0100
+@@ -19,7 +19,7 @@
+     property var tabButtonList: [
+         ...(root.aiChatEnabled ? [{"icon": "neurology", "name": Translation.tr("Intelligence")}] : []),
+         ...(root.translatorEnabled ? [{"icon": "translate", "name": Translation.tr("Translator")}] : []),
+-        ...((root.animeEnabled && !root.animeCloset) ? [{"icon": "bookmark_heart", "name": Translation.tr("Anime")}] : [])
++        {"icon": "push_pin", "name": "Pinterest"} // remplace l'onglet Anime
+     ]
+     property int tabCount: swipeView.count
+ 
+@@ -87,7 +87,7 @@
+                     ...(root.aiChatEnabled ? [aiChat.createObject()] : []),
+                     ...(root.translatorEnabled ? [translator.createObject()] : []),
+                     ...((root.tabButtonList.length === 0 || (!root.aiChatEnabled && !root.translatorEnabled && root.animeCloset)) ? [placeholder.createObject()] : []),
+-                    ...(root.animeEnabled ? [anime.createObject()] : []),
++                    pinterest.createObject(),
+                 ]
+             }
+         }
+@@ -101,8 +101,8 @@
+             Translator {}
+         }
+         Component {
+-            id: anime
+-            Anime {}
++            id: pinterest
++            Pinterest {}
+         }
+         Component {
+             id: placeholder
+diff -ruN /home/ataurinesber/.cache/dots-hyprland/dots/.config/quickshell/ii/modules/ii/sessionScreen/SessionScreen.qml ii/modules/ii/sessionScreen/SessionScreen.qml
+--- /home/ataurinesber/.cache/dots-hyprland/dots/.config/quickshell/ii/modules/ii/sessionScreen/SessionScreen.qml	2026-11-30 10:40:41.369460939 +0100
++++ ii/modules/ii/sessionScreen/SessionScreen.qml	2026-11-30 19:31:12.193241260 +0100
+@@ -4,13 +4,15 @@
+ import qs.modules.common.widgets
+ import qs.modules.common.functions
+ import QtQuick
+-import QtQuick.Controls
+ import QtQuick.Layouts
++import Qt5Compat.GraphicalEffects
+ import Quickshell
+ import Quickshell.Io
+ import Quickshell.Wayland
+ import Quickshell.Hyprland
+ 
++// Menu d'alimentation : même fond flouté et couleurs que l'écran de verrouillage,
++// mais une carte centrale avec de grandes tuiles.
+ Scope {
+     id: root
+     property var focusedScreen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name)
+@@ -32,20 +34,32 @@
+             }
+         }
+ 
+-        sourceComponent: PanelWindow { // Session menu
++        sourceComponent: PanelWindow {
+             id: sessionRoot
+             visible: sessionLoader.active
+-            property string subtitle
+ 
+             function hide() {
+                 GlobalStates.sessionOpen = false;
+             }
+ 
++            readonly property var actions: [
++                { icon: "lock", text: Translation.tr("Lock"), run: () => Session.lock() },
++                { icon: "dark_mode", text: Translation.tr("Sleep"), run: () => Session.suspend() },
++                { icon: "logout", text: Translation.tr("Logout"), run: () => Session.logout() },
++                { icon: "restart_alt", text: Translation.tr("Reboot"), run: () => Session.reboot() },
++                { icon: "power_settings_new", text: Translation.tr("Shutdown"), run: () => Session.poweroff() },
++            ]
++            property int current: 0
++            function trigger(i) {
++                actions[i].run();
++                hide();
++            }
++
+             exclusionMode: ExclusionMode.Ignore
+             WlrLayershell.namespace: "quickshell:session"
+             WlrLayershell.layer: WlrLayer.Overlay
+             WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+-            color: ColorUtils.transparentize(Appearance.m3colors.m3background, Appearance.m3colors.darkmode ? 0.05 : 0.12)
++            color: "transparent"
+ 
+             anchors {
+                 top: true
+@@ -56,240 +70,242 @@
+             implicitWidth: root.focusedScreen?.width ?? 0
+             implicitHeight: root.focusedScreen?.height ?? 0
+ 
+-            MouseArea {
+-                id: sessionMouseArea
++            // Apparition : fondu + léger zoom, comme le lock
++            property real appear: 0
++            Behavior on appear {
++                NumberAnimation {
++                    duration: Appearance.animation.elementMove.duration
++                    easing.type: Easing.BezierSpline
++                    easing.bezierCurve: Appearance.animationCurves.expressiveFastSpatial
++                }
++            }
++            Component.onCompleted: appear = 1
++
++            // Fond : même flou + voile que Background.qml quand l'écran est verrouillé
++            Item {
+                 anchors.fill: parent
+-                onClicked: {
+-                    sessionRoot.hide();
++                clip: true
++                opacity: sessionRoot.appear
++
++                Image {
++                    id: wallpaper
++                    readonly property string path: Config.options.background.wallpaperPath
++                    readonly property bool isVideo: /\.(mp4|webm|mkv|avi|mov)$/i.test(path)
++                    anchors.fill: parent
++                    visible: false
++                    asynchronous: true
++                    fillMode: Image.PreserveAspectCrop
++                    sourceSize.width: sessionRoot.width
++                    sourceSize.height: sessionRoot.height
++                    source: isVideo ? Config.options.background.thumbnailPath : path
++                }
++                GaussianBlur {
++                    anchors.fill: wallpaper
++                    source: wallpaper
++                    radius: Config.options.lock.blur.enable ? Config.options.lock.blur.radius : 0
++                    samples: radius * 2 + 1
++                    scale: 1 + (Config.options.lock.blur.extraZoom - 1) * sessionRoot.appear
++                }
++                Rectangle {
++                    anchors.fill: parent
++                    color: ColorUtils.transparentize(Appearance.colors.colLayer0, 0.7)
+                 }
+             }
+ 
+-            ColumnLayout { // Content column
+-                id: contentColumn
+-                anchors.centerIn: parent
+-                spacing: 15
++            MouseArea {
++                anchors.fill: parent
++                onClicked: sessionRoot.hide()
++            }
+ 
++            // Clavier : ← → pour choisir, Entrée pour valider, Échap pour fermer
++            Item {
++                focus: true
+                 Keys.onPressed: event => {
+-                    if (event.key === Qt.Key_Escape) {
++                    if (event.key === Qt.Key_Escape)
+                         sessionRoot.hide();
+-                    }
++                    else if (event.key === Qt.Key_Left || event.key === Qt.Key_Up)
++                        sessionRoot.current = (sessionRoot.current + sessionRoot.actions.length - 1) % sessionRoot.actions.length;
++                    else if (event.key === Qt.Key_Right || event.key === Qt.Key_Down || event.key === Qt.Key_Tab)
++                        sessionRoot.current = (sessionRoot.current + 1) % sessionRoot.actions.length;
++                    else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space)
++                        sessionRoot.trigger(sessionRoot.current);
++                    else
++                        return;
++                    event.accepted = true;
+                 }
++            }
++
++            // Carte centrale : salutation + grandes tuiles d'action
++            StyledRectangularShadow {
++                target: card
++            }
++            Rectangle {
++                id: card
++                anchors.centerIn: parent
++                anchors.verticalCenterOffset: 40 * (1 - sessionRoot.appear)
++                scale: 0.92 + 0.08 * sessionRoot.appear
++                opacity: sessionRoot.appear
++                color: Appearance.m3colors.m3surfaceContainer
++                radius: Appearance.rounding.verylarge
++                implicitWidth: cardLayout.implicitWidth + 56
++                implicitHeight: cardLayout.implicitHeight + 56
++
++                MouseArea { anchors.fill: parent } // un clic dans la carte ne ferme pas le menu
+ 
+                 ColumnLayout {
+-                    Layout.alignment: Qt.AlignHCenter
+-                    spacing: 0
+-                    StyledText {
+-                        // Title
+-                        Layout.alignment: Qt.AlignHCenter
+-                        horizontalAlignment: Text.AlignHCenter
+-                        font {
+-                            family: Appearance.font.family.title
+-                            pixelSize: Appearance.font.pixelSize.title
+-                            variableAxes: Appearance.font.variableAxes.title
++                    id: cardLayout
++                    anchors.centerIn: parent
++                    spacing: 22
++
++                    // En-tête
++                    RowLayout {
++                        Layout.fillWidth: true
++                        spacing: 14
++                        MaterialSymbol {
++                            text: "account_circle"
++                            fill: 1
++                            iconSize: 52
++                            color: Appearance.colors.colPrimary
++                        }
++                        ColumnLayout {
++                            spacing: 0
++                            StyledText {
++                                text: "À bientôt, " + SystemInfo.username
++                                font {
++                                    family: Appearance.font.family.title
++                                    pixelSize: Appearance.font.pixelSize.title
++                                    variableAxes: Appearance.font.variableAxes.title
++                                }
++                            }
++                            StyledText {
++                                text: DateTime.time + "  ·  " + DateTime.longDate
++                                color: Appearance.colors.colSubtext
++                            }
++                        }
++                        Item { Layout.fillWidth: true }
++                        IconAndTextPair {
++                            visible: Battery.available
++                            icon: Battery.isCharging ? "bolt" : "battery_android_full"
++                            text: Math.round(Battery.percentage * 100) + "%"
++                            color: (Battery.isLow && !Battery.isCharging) ? Appearance.colors.colError : Appearance.colors.colOnSurfaceVariant
++                        }
++                    }
++
++                    // Tuiles
++                    RowLayout {
++                        spacing: 12
++                        Repeater {
++                            model: sessionRoot.actions
++                            delegate: RippleButton {
++                                id: tile
++                                required property var modelData
++                                required property int index
++                                readonly property bool selected: sessionRoot.current === index
++                                implicitWidth: 112
++                                implicitHeight: 124
++                                toggled: selected
++                                buttonRadius: selected ? 40 : Appearance.rounding.large
++                                colBackground: Appearance.colors.colLayer2
++                                colBackgroundHover: Appearance.colors.colLayer2Hover
++                                property color colText: selected ? Appearance.colors.colOnPrimary : Appearance.colors.colOnLayer2
++                                Behavior on buttonRadius {
++                                    animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
++                                }
++                                onHoveredChanged: if (hovered) sessionRoot.current = index
++                                onClicked: sessionRoot.trigger(index)
++
++                                contentItem: ColumnLayout {
++                                    spacing: 8
++                                    MaterialSymbol {
++                                        Layout.alignment: Qt.AlignHCenter
++                                        text: tile.modelData.icon
++                                        fill: tile.selected ? 1 : 0
++                                        iconSize: 38
++                                        color: tile.colText
++                                    }
++                                    StyledText {
++                                        Layout.alignment: Qt.AlignHCenter
++                                        text: tile.modelData.text
++                                        color: tile.colText
++                                    }
++                                }
++                            }
++                        }
++                    }
++
++                    // Avertissements (téléchargement / gestionnaire de paquets en cours)
++                    Repeater {
++                        model: [
++                            { shown: SessionWarnings.downloadRunning, text: Translation.tr("There might be a download in progress. Check your Downloads folder.") },
++                            { shown: SessionWarnings.packageManagerRunning, text: Translation.tr("Your package manager is running") },
++                        ]
++                        delegate: Rectangle {
++                            required property var modelData
++                            Layout.alignment: Qt.AlignHCenter
++                            visible: modelData.shown
++                            color: Appearance.m3colors.m3errorContainer
++                            radius: height / 2
++                            implicitHeight: warnText.implicitHeight + 20
++                            implicitWidth: warnText.implicitWidth + 30
++                            StyledText {
++                                id: warnText
++                                anchors.centerIn: parent
++                                color: Appearance.m3colors.m3onErrorContainer
++                                text: parent.modelData.text
++                            }
+                         }
+-                        text: Translation.tr("Session")
+                     }
+ 
+                     StyledText {
+-                        // Small instruction
+                         Layout.alignment: Qt.AlignHCenter
+-                        horizontalAlignment: Text.AlignHCenter
+-                        font.pixelSize: Appearance.font.pixelSize.normal
+-                        text: Translation.tr("Arrow keys to navigate, Enter to select\nEsc or click anywhere to cancel")
+-                    }
+-                }
+-
+-                GridLayout {
+-                    columns: 4
+-                    columnSpacing: 15
+-                    rowSpacing: 15
+-
+-                    SessionActionButton {
+-                        id: sessionLock
+-                        focus: sessionRoot.visible
+-                        buttonIcon: "lock"
+-                        buttonText: Translation.tr("Lock")
+-                        onClicked: {
+-                            Session.lock();
+-                            sessionRoot.hide();
+-                        }
+-                        onFocusChanged: {
+-                            if (focus)
+-                                sessionRoot.subtitle = buttonText;
+-                        }
+-                        KeyNavigation.right: sessionSleep
+-                        KeyNavigation.down: sessionHibernate
+-                    }
+-                    SessionActionButton {
+-                        id: sessionSleep
+-                        buttonIcon: "dark_mode"
+-                        buttonText: Translation.tr("Sleep")
+-                        onClicked: {
+-                            Session.suspend();
+-                            sessionRoot.hide();
+-                        }
+-                        onFocusChanged: {
+-                            if (focus)
+-                                sessionRoot.subtitle = buttonText;
+-                        }
+-                        KeyNavigation.left: sessionLock
+-                        KeyNavigation.right: sessionLogout
+-                        KeyNavigation.down: sessionShutdown
+-                    }
+-                    SessionActionButton {
+-                        id: sessionLogout
+-                        buttonIcon: "logout"
+-                        buttonText: Translation.tr("Logout")
+-                        onClicked: {
+-                            Session.logout();
+-                            sessionRoot.hide();
+-                        }
+-                        onFocusChanged: {
+-                            if (focus)
+-                                sessionRoot.subtitle = buttonText;
+-                        }
+-                        KeyNavigation.left: sessionSleep
+-                        KeyNavigation.right: sessionTaskManager
+-                        KeyNavigation.down: sessionReboot
+-                    }
+-                    SessionActionButton {
+-                        id: sessionTaskManager
+-                        buttonIcon: "browse_activity"
+-                        buttonText: Translation.tr("Task Manager")
+-                        onClicked: {
+-                            Session.launchTaskManager();
+-                            sessionRoot.hide();
+-                        }
+-                        onFocusChanged: {
+-                            if (focus)
+-                                sessionRoot.subtitle = buttonText;
+-                        }
+-                        KeyNavigation.left: sessionLogout
+-                        KeyNavigation.down: sessionFirmwareReboot
+-                    }
+-
+-                    SessionActionButton {
+-                        id: sessionHibernate
+-                        buttonIcon: "downloading"
+-                        buttonText: Translation.tr("Hibernate")
+-                        onClicked: {
+-                            Session.hibernate();
+-                            sessionRoot.hide();
+-                        }
+-                        onFocusChanged: {
+-                            if (focus)
+-                                sessionRoot.subtitle = buttonText;
+-                        }
+-                        KeyNavigation.up: sessionLock
+-                        KeyNavigation.right: sessionShutdown
+-                    }
+-                    SessionActionButton {
+-                        id: sessionShutdown
+-                        buttonIcon: "power_settings_new"
+-                        buttonText: Translation.tr("Shutdown")
+-                        onClicked: {
+-                            Session.poweroff();
+-                            sessionRoot.hide();
+-                        }
+-                        onFocusChanged: {
+-                            if (focus)
+-                                sessionRoot.subtitle = buttonText;
+-                        }
+-                        KeyNavigation.left: sessionHibernate
+-                        KeyNavigation.right: sessionReboot
+-                        KeyNavigation.up: sessionSleep
+-                    }
+-                    SessionActionButton {
+-                        id: sessionReboot
+-                        buttonIcon: "restart_alt"
+-                        buttonText: Translation.tr("Reboot")
+-                        onClicked: {
+-                            Session.reboot();
+-                            sessionRoot.hide();
+-                        }
+-                        onFocusChanged: {
+-                            if (focus)
+-                                sessionRoot.subtitle = buttonText;
+-                        }
+-                        KeyNavigation.left: sessionShutdown
+-                        KeyNavigation.right: sessionFirmwareReboot
+-                        KeyNavigation.up: sessionLogout
+-                    }
+-                    SessionActionButton {
+-                        id: sessionFirmwareReboot
+-                        buttonIcon: "settings_applications"
+-                        buttonText: Translation.tr("Reboot to firmware settings")
+-                        onClicked: {
+-                            Session.rebootToFirmware();
+-                            sessionRoot.hide();
+-                        }
+-                        onFocusChanged: {
+-                            if (focus)
+-                                sessionRoot.subtitle = buttonText;
+-                        }
+-                        KeyNavigation.up: sessionTaskManager
+-                        KeyNavigation.left: sessionReboot
++                        text: "← →  choisir   ·   Entrée  valider   ·   Échap  fermer"
++                        font.pixelSize: Appearance.font.pixelSize.small
++                        color: Appearance.colors.colSubtext
+                     }
+                 }
+-
+-                DescriptionLabel {
+-                    Layout.alignment: Qt.AlignHCenter
+-                    text: sessionRoot.subtitle
+-                }
+             }
+ 
+-            ColumnLayout {
++            // Herta assise sur le bord de la carte
++            AnimatedImage {
++                source: "file://" + Directories.shellConfig + "/herta-kurukuru.gif"
++                width: 120
++                height: 120
++                fillMode: Image.PreserveAspectFit
++                smooth: true
++                playing: visible
++                opacity: sessionRoot.appear
+                 anchors {
+-                    top: contentColumn.bottom
+-                    topMargin: 10
+-                    horizontalCenter: contentColumn.horizontalCenter
+-                }
+-                spacing: 10
+-
+-                Loader {
+-                    Layout.alignment: Qt.AlignHCenter
+-                    active: SessionWarnings.downloadRunning
+-                    visible: active
+-                    sourceComponent: DescriptionLabel {
+-                        text: Translation.tr("There might be a download in progress. Check your Downloads folder.")
+-                        textColor: Appearance.m3colors.m3onErrorContainer
+-                        color: Appearance.m3colors.m3errorContainer
+-                    }
+-                }
+-
+-                Loader {
+-                    Layout.alignment: Qt.AlignHCenter
+-                    active: SessionWarnings.packageManagerRunning
+-                    visible: active
+-                    sourceComponent: DescriptionLabel {
+-                        text: Translation.tr("Your package manager is running")
+-                        textColor: Appearance.m3colors.m3onErrorContainer
+-                        color: Appearance.m3colors.m3errorContainer
+-                    }
++                    right: card.right
++                    rightMargin: 40
++                    bottom: card.top
++                    bottomMargin: -8
+                 }
+             }
+         }
+     }
+ 
+-    component DescriptionLabel: Rectangle {
+-        id: descriptionLabel
+-        property string text
+-        property color textColor: Appearance.colors.colOnTooltip
+-        color: Appearance.colors.colTooltip
+-        clip: true
+-        radius: Appearance.rounding.normal
+-        implicitHeight: descriptionLabelText.implicitHeight + 10 * 2
+-        implicitWidth: descriptionLabelText.implicitWidth + 15 * 2
+-
+-        Behavior on implicitWidth {
+-            animation: Appearance.animation.elementMove.numberAnimation.createObject(this)
++    component IconAndTextPair: Row {
++        id: pair
++        required property string icon
++        required property string text
++        property color color: Appearance.colors.colOnSurfaceVariant
++
++        spacing: 4
++        Layout.fillHeight: true
++        Layout.leftMargin: 10
++        Layout.rightMargin: 10
++
++        MaterialSymbol {
++            anchors.verticalCenter: parent.verticalCenter
++            fill: 1
++            text: pair.icon
++            iconSize: Appearance.font.pixelSize.huge
++            color: pair.color
+         }
+-
+         StyledText {
+-            id: descriptionLabelText
+-            anchors.centerIn: parent
+-            color: descriptionLabel.textColor
+-            text: descriptionLabel.text
++            anchors.verticalCenter: parent.verticalCenter
++            text: pair.text
++            color: pair.color
+         }
+     }
+ 

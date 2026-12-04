@@ -1,0 +1,17 @@
+# Paquets en plus de ceux d'end-4 (installés avec yay --needed)
+kitty
+cava
+playerctl
+spotify-launcher
+spicetify-cli
+zen-browser-bin
+uv
+fastfetch
+eza
+fd
+fzf
+grim
+imagemagick
+rsync
+libnotify
+ttf-jetbrains-mono-nerd

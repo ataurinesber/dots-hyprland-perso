@@ -1,0 +1,7 @@
+[Unit]
+Description=Synchro de la config Hyprland perso vers GitHub
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=@REPO@/sync.sh

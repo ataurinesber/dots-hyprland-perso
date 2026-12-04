@@ -1,0 +1,31 @@
+/* Généré par matugen (end-4) : couleurs du thème Hyprland. Ne pas modifier ici,
+   modifier ~/.config/matugen/templates/zen/userChrome.css. Ancienne version : userChrome.css.avant-end4 */
+
+/* Voile sous l'interface Zen (la transparence Linux reste active) : couleur de fond du thème, opacité ~85 % */
+#main-window[windowtype="navigator:browser"]:not([popup-window]) {
+  background: {{colors.background.default.hex}}d9 !important;
+}
+
+:root {
+  --zen-primary-color: {{colors.primary.default.hex}} !important;
+  --zen-colors-primary: {{colors.primary_container.default.hex}} !important;
+  --zen-colors-primary-foreground: {{colors.on_primary_container.default.hex}} !important;
+  --zen-colors-secondary: {{colors.secondary_container.default.hex}} !important;
+  --zen-colors-tertiary: {{colors.surface_container.default.hex}} !important;
+  --zen-colors-border: {{colors.outline_variant.default.hex}} !important;
+  --zen-colors-hover-bg: {{colors.surface_container_high.default.hex}} !important;
+  --zen-colors-input-bg: {{colors.surface_container_low.default.hex}} !important;
+  --zen-accent-button-background: {{colors.primary.default.hex}} !important;
+  --zen-accent-button-color: {{colors.on_primary.default.hex}} !important;
+  accent-color: {{colors.primary.default.hex}} !important;
+}
+
+/* Onglet actif teinté rose */
+.tabbrowser-tab[selected] .tab-background {
+  background-color: color-mix(in srgb, {{colors.primary.default.hex}} 22%, transparent) !important;
+}
+
+/* Zone des pages : enlève le fond que Zen peint sous chaque onglet */
+#tabbrowser-tabpanels .browserSidebarContainer browser[type="content"] {
+  background: transparent !important;
+}

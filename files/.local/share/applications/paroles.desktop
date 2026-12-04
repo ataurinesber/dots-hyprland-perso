@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Paroles
+Comment=Paroles synchronisées de la musique en cours
+Exec=paroles
+Icon=audio-x-generic
+Terminal=false
+Type=Application
+Categories=AudioVideo;Audio;

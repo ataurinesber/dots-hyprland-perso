@@ -1,0 +1,4 @@
+/* Thème Matugen : coins arrondis et cartes plus douces. La transparence vient de la règle Hyprland. */
+.Root__nav-bar, .Root__main-view, .Root__right-sidebar, .main-nowPlayingBar-container { border-radius: 16px; }
+.main-card-card { border-radius: 14px; }
+.main-image-image, .main-entityHeader-image { border-radius: 12px; }
