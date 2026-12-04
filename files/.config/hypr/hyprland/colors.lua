@@ -1,16 +1,16 @@
 hl.config({
     general = {
         col = {
-            active_border   = "rgba(53443b77)",
-            inactive_border = "rgba(211a1733)",
+            active_border   = "rgba(56414977)",
+            inactive_border = "rgba(24181d33)",
         },
     },
     misc = {
-        background_color = "rgba(18120fFF)",
+        background_color = "rgba(1b1015FF)",
     },
 })
 
 hl.window_rule({
     match        = { pin = 1 },
-    border_color = "rgba(ffbf9bAA) rgba(ffbf9b77)",
+    border_color = "rgba(ffafd2AA) rgba(ffafd277)",
 })

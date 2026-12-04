@@ -82,7 +82,7 @@
         "randomCustomTheme": "rukia",
         "randomTheme": "custom",
         "thumbnailPath": "",
-        "wallpaperPath": "/home/ataurinesber/Images/Wallpaper/Montagnes__photo_-20261202-214839.jpg",
+        "wallpaperPath": "/home/ataurinesber/Images/Wallpaper/113869-pink-mountains-wallpaper-top-free-pink-mountains-background.jpg",
         "widgets": {
             "calendar": {
                 "cardShape": "arrondi",
@@ -133,8 +133,8 @@
                 "showOnlyWhenLocked": false,
                 "style": "digital",
                 "styleLocked": "digital",
-                "x": 24,
-                "y": 739
+                "x": 1505,
+                "y": 60
             },
             "media": {
                 "cardShape": "arrondi",
@@ -169,8 +169,8 @@
                 "enable": true,
                 "placementStrategy": "free",
                 "scale": 0.94,
-                "x": 1615,
-                "y": 60
+                "x": 24,
+                "y": 305
             },
             "sysinfo": {
                 "cardShape": "arrondi",
@@ -178,8 +178,8 @@
                 "enable": true,
                 "placementStrategy": "free",
                 "scale": 0.91,
-                "x": 1604,
-                "y": 759
+                "x": 24,
+                "y": 60
             },
             "tasks": {
                 "cardShape": "arrondi",
@@ -223,7 +223,7 @@
                 "enable": true,
                 "placementStrategy": "free",
                 "scale": 0.9,
-                "x": 24,
+                "x": 1211,
                 "y": 60
             }
         },
@@ -256,7 +256,8 @@
             "memoryWarningThreshold": 95,
             "swapWarningThreshold": 85
         },
-        "screenList": [],
+        "screenList": [
+        ],
         "showBackground": true,
         "tooltips": {
             "clickToShow": false
@@ -326,7 +327,8 @@
         "height": 60,
         "hoverRegionHeight": 2,
         "hoverToReveal": true,
-        "ignoredAppRegexes": [],
+        "ignoredAppRegexes": [
+        ],
         "monochromeIcons": false,
         "pinnedApps": [
             "org.kde.dolphin",
