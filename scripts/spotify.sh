@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Spotify perso : Spotify officiel + Spicetify (thème « Matugen » aux couleurs du fond d'écran, anti-pub)
+# + paroles dans le terminal (commande « paroles »). Utilisé par install.sh, et relançable à tout moment :
+#   ~/dots-hyprland-perso/scripts/spotify.sh
+# À relancer aussi si une mise à jour de Spotify fait disparaître le thème.
+set -euo pipefail
+
+SPOTIFY_DIR="$HOME/.local/share/spotify-launcher/install/usr/share/spotify"
+PREFS="$HOME/.config/spotify/prefs"
+
+echo "== Logiciels (seulement s'ils manquent)"
+yay -S --needed spotify-launcher spicetify-cli
+command -v lyricsooo >/dev/null || uv tool install lyrics-tool==0.2.4
+
+echo "== Premier lancement de Spotify (téléchargement + connexion)"
+if [ ! -d "$SPOTIFY_DIR" ] || [ ! -f "$PREFS" ]; then
+    spotify-launcher >/dev/null 2>&1 &
+    read -rp "Connecte-toi dans Spotify, puis appuie sur Entrée… "
+fi
+pkill -x spotify 2>/dev/null || true
+sleep 2
+
+echo "== Thème Matugen + anti-pub"
+spicetify config spotify_path "$SPOTIFY_DIR" prefs_path "$PREFS"
+spicetify config current_theme Matugen color_scheme Base
+spicetify config extensions adblock.js
+# Première fois : sauvegarde de Spotify d'origine puis application. Ensuite : simple réapplication.
+spicetify backup apply 2>/dev/null || spicetify apply
+
+echo "== Lancement"
+spotify-launcher >/dev/null 2>&1 & disown
+echo "Terminé. Spotify suit maintenant les couleurs de ton fond d'écran ; tape « paroles » pendant une musique."

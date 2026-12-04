@@ -28,7 +28,7 @@ Le script :
 | Réglages end-4 (positions des widgets, thème…) | `files/.config/illogical-impulse/config.json` |
 | Couleurs auto (matugen) : Zen, Spotify, Hyprland | `files/.config/matugen` |
 | kitty, fish, fastfetch | `files/.config/…` |
-| Thème Spotify « Matugen » + anti-pub | `files/.config/spicetify` |
+| Spotify : thème « Matugen » (couleurs du fond d'écran) + anti-pub, installé par `scripts/spotify.sh` | `files/.config/spicetify` |
 | Commande `paroles` | `files/.local/bin/paroles` |
 | Fonds d'écran | `files/Images/Wallpaper` |
 | Scripts perso (manettes, Bluetooth…) | `files/.local/bin` |
@@ -39,6 +39,10 @@ Le script :
 | Écran de connexion SDDM en Wayland | `system/` |
 
 Ajouter un fichier ou un dossier à sauvegarder : une ligne dans `paths.txt`.
+
+## Spotify
+
+`scripts/spotify.sh` installe Spotify et Spicetify si besoin, applique le thème et l'anti-pub, et installe la commande `paroles`. À relancer si une mise à jour de Spotify fait disparaître le thème.
 
 ## Mise à jour automatique
 

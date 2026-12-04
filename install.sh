@@ -81,15 +81,11 @@ if [ -f system/sddm.conf.d/10-wayland.conf ] && ask "Installer la config SDDM Wa
     sudo install -Dm644 system/sddm.conf.d/10-wayland.conf /etc/sddm.conf.d/10-wayland.conf
 fi
 
-step "7/9 Paroles dans le terminal + Spotify (Spicetify)"
-uv tool install lyrics-tool==0.2.4 || true
-if ask "Configurer Spotify maintenant (thème Matugen + anti-pub) ?"; then
-    spotify-launcher >/dev/null 2>&1 &
-    read -rp "Connecte-toi dans Spotify, puis appuie sur Entrée… "
-    pkill -x spotify || true; sleep 2
-    spicetify config spotify_path "$HOME/.local/share/spotify-launcher/install/usr/share/spotify" prefs_path "$HOME/.config/spotify/prefs"
-    spicetify config current_theme Matugen color_scheme Base extensions adblock.js
-    spicetify backup apply
+step "7/9 Spotify (thème Matugen + anti-pub) et paroles dans le terminal"
+if ask "Configurer Spotify maintenant ?"; then
+    "$REPO/scripts/spotify.sh"
+else
+    echo "Plus tard : ~/dots-hyprland-perso/scripts/spotify.sh"
 fi
 
 step "8/9 Services utilisateur (manettes, rclone, nettoyage…)"
