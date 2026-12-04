@@ -82,7 +82,7 @@
         "randomCustomTheme": "rukia",
         "randomTheme": "custom",
         "thumbnailPath": "",
-        "wallpaperPath": "/home/ataurinesber/Images/Wallpaper/113869-pink-mountains-wallpaper-top-free-pink-mountains-background.jpg",
+        "wallpaperPath": "/home/ataurinesber/Images/Wallpaper/Montagnes__dessin_-20261202-192344.jpg",
         "widgets": {
             "calendar": {
                 "cardShape": "arrondi",
@@ -95,7 +95,7 @@
             },
             "clock": {
                 "cardShape": "arrondi",
-                "cardStyle": "plein",
+                "cardStyle": "verre",
                 "cookie": {
                     "aiStyling": true,
                     "constantlyRotate": false,
@@ -129,12 +129,12 @@
                     "enable": true,
                     "text": ""
                 },
-                "scale": 0.9,
+                "scale": 1,
                 "showOnlyWhenLocked": false,
                 "style": "digital",
                 "styleLocked": "digital",
-                "x": 1505,
-                "y": 60
+                "x": 24,
+                "y": 713
             },
             "media": {
                 "cardShape": "arrondi",
@@ -165,19 +165,19 @@
             },
             "resources": {
                 "cardShape": "arrondi",
-                "cardStyle": "plein",
+                "cardStyle": "verre",
                 "enable": true,
                 "placementStrategy": "free",
-                "scale": 0.94,
-                "x": 24,
-                "y": 305
+                "scale": 1,
+                "x": 1598,
+                "y": 740
             },
             "sysinfo": {
                 "cardShape": "arrondi",
-                "cardStyle": "plein",
+                "cardStyle": "verre",
                 "enable": true,
                 "placementStrategy": "free",
-                "scale": 0.91,
+                "scale": 1,
                 "x": 24,
                 "y": 60
             },
@@ -219,16 +219,16 @@
             },
             "weatherCard": {
                 "cardShape": "arrondi",
-                "cardStyle": "plein",
+                "cardStyle": "verre",
                 "enable": true,
                 "placementStrategy": "free",
-                "scale": 0.9,
-                "x": 1211,
-                "y": 60
+                "scale": 1,
+                "x": 24,
+                "y": 463
             }
         },
         "widgetsAutoPlace": true,
-        "widgetsAutoScale": false
+        "widgetsAutoScale": true
     },
     "bar": {
         "autoHide": {
@@ -337,8 +337,7 @@
             "zen",
             "kitty",
             "discord",
-            "com.valvesoftware.Steam",
-            "com.valvesoftware.steam"
+            "com.valvesoftware.Steam"
         ],
         "pinnedOnStartup": true
     },
