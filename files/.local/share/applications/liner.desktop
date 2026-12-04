@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Liner
+Comment=Liner Music Player
+Icon=/home/ataurinesber/AppImages/.icons/liner
+TryExec=/home/ataurinesber/AppImages/liner.appimage
+Exec=env DESKTOPINTEGRATION=1 /home/ataurinesber/AppImages/liner.appimage --no-sandbox %U
+Terminal=false
+MimeType=x-scheme-handler/liner;
+Categories=Audio;
+StartupWMClass=liner
+X-AppImage-Version=2.2.0
+X-AppImage-Name=Liner

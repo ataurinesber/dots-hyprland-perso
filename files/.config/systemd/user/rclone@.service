@@ -1,0 +1,21 @@
+[Unit]
+Description=RClone Mount Distant Google Drive
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/rclone mount %i: %h/%i \
+    --config=%h/.config/rclone/rclone.conf \
+    --vfs-cache-mode writes \
+    --vfs-cache-max-age 5s \
+    --vfs-cache-max-size 1G \
+    --dir-cache-time 5m \
+    --no-modtime \
+    --umask 022
+ExecStop=/bin/fusermount3 -u %h/%i
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

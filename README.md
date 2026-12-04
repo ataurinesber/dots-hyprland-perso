@@ -11,7 +11,11 @@ gh repo clone dots-hyprland-perso ~/dots-hyprland-perso
 cd ~/dots-hyprland-perso && ./install.sh
 ```
 
-Le script installe end-4 (à la même version que celle sauvegardée, voir `end4-commit.txt`), les paquets en plus (`packages.txt`), puis remet tous mes fichiers par-dessus. L'ancienne config est sauvegardée avant d'être remplacée.
+Le script :
+1. installe end-4 à la même version que celle sauvegardée (`end4-commit.txt`) ;
+2. installe **seulement les logiciels qui manquent** : ceux dont la config a besoin (`packages.txt`), puis, si tu dis oui, tous les autres logiciels de l'ancien PC (`packages/` : dépôts officiels, AUR, Flatpak, outils uv). La liste est mise à jour automatiquement ;
+3. remet toute la config par-dessus (l'ancienne est sauvegardée avant) : barre, menu d'extinction, widgets et leur placement auto, compteur FPS, raccourcis, transparences, thèmes ;
+4. configure Zen, SDDM, Spotify (Spicetify), réactive tes services utilisateur, et liste les AppImages à retélécharger.
 
 ## Ce qui est sauvegardé
 
@@ -25,6 +29,10 @@ Le script installe end-4 (à la même version que celle sauvegardée, voir `end4
 | Thème Spotify « Matugen » + anti-pub | `files/.config/spicetify` |
 | Commande `paroles` | `files/.local/bin/paroles` |
 | Fonds d'écran | `files/Images/Wallpaper` |
+| Scripts perso (manettes, Bluetooth…) | `files/.local/bin` |
+| Services utilisateur (manettes, rclone, nettoyage) | `files/.config/systemd/user` |
+| Raccourcis d'applis | `files/.local/share/applications` |
+| Liste de tous les logiciels | `packages/` |
 | Zen Browser (transparence, couleurs) | `zen/` |
 | Écran de connexion SDDM en Wayland | `system/` |
 

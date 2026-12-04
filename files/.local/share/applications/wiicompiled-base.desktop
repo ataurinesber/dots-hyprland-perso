@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=WiiCompiled (base game)
+Exec=/home/ataurinesber/.local/share/WiiCompiled/Install/Base/WiiCompiled
+Categories=Game;
+Terminal=false

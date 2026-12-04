@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=WiiCompiled (Retro Rewind)
+Exec=/home/ataurinesber/.local/share/WiiCompiled/Install/RetroRewind/RetroRewind
+Categories=Game;
+Terminal=false

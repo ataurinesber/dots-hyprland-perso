@@ -1,0 +1,15 @@
+joy2con.service
+nso-gc.service
+openrazer-daemon.service
+rclone-gdrive.service
+syncthing.service
+wireplumber.service
+xdg-user-dirs.service
+ydotool.service
+gnome-keyring-daemon.socket
+p11-kit-server.socket
+pipewire-pulse.socket
+pipewire.socket
+clean-cache.timer
+dots-sync.timer
+nso-gc-watchdog.timer

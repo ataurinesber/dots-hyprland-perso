@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Marionnet
+Comment=Simulateur de réseau (Docker)
+Exec=/opt/marionnet/marionnet.sh
+Path=/home/ataurinesber
+Icon=network-workgroup
+Terminal=true
+Categories=Network;Education;

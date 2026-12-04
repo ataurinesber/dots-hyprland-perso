@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Bauh
+Exec=/home/ataurinesber/.local/bin/bauh
+Terminal=false
+Categories=System;PackageManager;

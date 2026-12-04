@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Wind Waker HD
+Comment=The Wind Waker HD, native PC port
+Exec="/home/ataurinesber/.local/share/wwhd/play.sh"
+Path=/home/ataurinesber/.local/share/wwhd
+Terminal=false
+Categories=Game;
+Icon=/home/ataurinesber/.local/share/wwhd/wwhd.png

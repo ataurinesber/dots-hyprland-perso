@@ -1,0 +1,14 @@
+[Desktop Entry]
+Name=CLion 2026.3.0.3
+Exec="/home/ataurinesber/.local/share/JetBrains/Toolbox/apps/clion/bin/clion" %u
+Version=1.0
+Type=Application
+Categories=Development;IDE;
+Terminal=false
+Icon=jetbrains-clion-cb0d38e1-f562-4102-ba16-5e051498b7f9
+X-Icon-Path=/home/ataurinesber/.local/share/icons/hicolor/scalable/apps/jetbrains-clion-cb0d38e1-f562-4102-ba16-5e051498b7f9.svg
+X-Installed-Icon-Cache-Path=/home/ataurinesber/.local/share/icons/hicolor
+X-Icon-Name-Before-Sanitization=jetbrains-clion-cb0d38e1-f562-4102-ba16-5e051498b7f9.desktop.icon.svg
+Comment=A cross-platform C and C++ IDE
+StartupWMClass=jetbrains-clion
+StartupNotify=true

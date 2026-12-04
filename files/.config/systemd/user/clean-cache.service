@@ -1,0 +1,6 @@
+[Unit]
+Description=Clean cache
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'rm -rf %h/.cache/*'

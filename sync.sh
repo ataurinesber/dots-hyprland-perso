@@ -38,9 +38,19 @@ if [ -f /etc/sddm.conf.d/10-wayland.conf ]; then
     mkdir -p system/sddm.conf.d && cp -p /etc/sddm.conf.d/10-wayland.conf system/sddm.conf.d/
 fi
 
+# 3b. Liste de tous les logiciels installés (install.sh réinstalle ceux qui manquent)
+mkdir -p packages
+pacman -Qqen > packages/natifs.txt                      # dépôts officiels
+pacman -Qqem > packages/aur.txt                         # AUR et paquets construits à la main
+if command -v flatpak >/dev/null; then flatpak list --app --columns=application > packages/flatpak.txt; fi
+if command -v uv >/dev/null; then uv tool list 2>/dev/null | awk '!/^-/ && NF {print $1}' > packages/uv-tools.txt; fi
+systemctl --user list-unit-files --state=enabled --no-legend 2>/dev/null | awk '{print $1}' > packages/services-utilisateur.txt
+# AppImages : trop grosses pour GitHub, on garde juste la liste pour les retélécharger
+if [ -d "$HOME/AppImages" ]; then find "$HOME/AppImages" -maxdepth 1 -iname '*.appimage' -printf '%f\n' | sort > packages/appimages.txt; fi
+
 # 4. Garde-fou : aucun secret (clé d'API, jeton, clé privée) ne doit partir sur GitHub
 # Motifs dans secret-patterns.txt (un par ligne)
-if hits="$(grep -rIlE -f secret-patterns.txt files zen system 2>/dev/null)"; then
+if hits="$(grep -rIlE -f secret-patterns.txt files zen system packages 2>/dev/null)"; then
     echo "SECRET DÉTECTÉ, rien n'est envoyé. Fichiers :"; echo "$hits"
     notify "Synchro des dots bloquée" "Un secret a été détecté dans : $(echo "$hits" | head -3 | tr '\n' ' ')"
     exit 1

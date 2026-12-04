@@ -12,5 +12,16 @@
 .config/spicetify/Themes/Matugen
 .config/spicetify/Extensions/adblock.js
 .local/bin/paroles
-.local/share/applications/paroles.desktop
 Images/Wallpaper
+.config/starship.toml
+.config/systemd/user
+.local/share/applications
+.local/bin/bazzite-controller-detect.py
+.local/bin/bazzite-controller-status
+.local/bin/bazzite-eden-reset-controllers.py
+.local/bin/bazzite-nso-gc-watchdog.sh
+.local/bin/bazzite-reorder-on-nso-connect.sh
+.local/bin/bazzite-set-player-leds.py
+.local/bin/bluetooth-always-on.sh
+.local/bin/dusklight-ngc-gyro
+.local/bin/nso-gc-after-gamescope.sh
