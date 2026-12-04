@@ -33,7 +33,8 @@ AbstractWidget {
     property bool hasCard: true // false pour l'horloge, l'ancienne météo et le visualiseur (pas de carte)
     function cycle(list, current) { return list[(list.indexOf(current) + 1) % list.length]; }
 
-    transform: Scale { xScale: root.userScale; yScale: root.userScale }
+    property bool ignoreScale: false // ex. météo à l'écran de verrouillage : taille fixe comme l'horloge
+    transform: Scale { xScale: root.ignoreScale ? 1 : root.userScale; yScale: root.ignoreScale ? 1 : root.userScale }
 
     property real targetX: Math.max(0, Math.min(configEntry.x, scaledScreenWidth - width * userScale))
     property real targetY : Math.max(0, Math.min(configEntry.y, scaledScreenHeight - height * userScale))

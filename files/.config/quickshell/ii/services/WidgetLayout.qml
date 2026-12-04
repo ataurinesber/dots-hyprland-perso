@@ -19,8 +19,11 @@ Singleton {
     readonly property bool running: placeProc.running
     readonly property var fixedKeys: ["visualizer"] // garde sa place (barres en bas de l'écran), mais sa zone est réservée
 
+    property real clockHeight: 0 // hauteur de l'horloge, pour placer la météo dessous à l'écran de verrouillage
+
     function report(key, w, h) {
         if (!key) return; // widget pas encore initialisé
+        if (key === "clock") root.clockHeight = h;
         root.sizes[key] = [Math.ceil(w), Math.ceil(h)];
     }
 

@@ -12,15 +12,63 @@ AbstractBackgroundWidget {
     id: root
     configEntryName: "weatherCard"
     visibleWhenLocked: true
-    implicitWidth: card.implicitWidth
-    implicitHeight: card.implicitHeight
+
+    // Écran de verrouillage : vue compacte sans carte, centrée sous l'horloge (comme elle)
+    readonly property bool locked: GlobalStates.screenLocked
+    readonly property bool underClock: locked && Config.options.lock.centerClock
+    ignoreScale: locked
+    needsColText: true // même couleur de texte que l'horloge (calculée d'après le fond d'écran)
+    implicitWidth: locked ? lockedView.implicitWidth : card.implicitWidth
+    implicitHeight: locked ? lockedView.implicitHeight : card.implicitHeight
+    x: underClock ? Math.round((screenWidth - width) / 2) : targetX
+    y: underClock ? Math.round((screenHeight + WidgetLayout.clockHeight) / 2 + 28) : targetY
 
     readonly property var d: Weather.data
 
-    StyledDropShadow { target: card; visible: card.wantsShadow }
+    StyledDropShadow { target: card; visible: !root.locked && card.wantsShadow }
+
+    Row {
+        id: lockedView
+        visible: root.locked
+        spacing: 16
+        MaterialSymbol {
+            renderType: Text.CurveRendering // net à toutes les tailles
+            anchors.verticalCenter: parent.verticalCenter
+            text: Icons.getWeatherIcon(root.d.wCode) ?? "cloud"
+            fill: 1
+            iconSize: 56
+            color: root.colText
+            style: Text.Raised
+            styleColor: Appearance.colors.colShadow
+        }
+        Column {
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 2
+            StyledText {
+                renderType: Text.CurveRendering // net à toutes les tailles
+                text: `${root.d.temp || "--°"}  ·  ${root.d.city || ""}`
+                font.pixelSize: 30
+                font.weight: Font.DemiBold
+                font.family: Appearance.font.family.numbers
+                color: root.colText
+                style: Text.Raised
+                styleColor: Appearance.colors.colShadow
+            }
+            StyledText {
+                renderType: Text.CurveRendering // net à toutes les tailles
+                text: `Ressenti ${root.d.tempFeelsLike || "--"}  ·  ${root.d.humidity || "--"}  ·  ${root.d.wind || "--"}`
+                font.pixelSize: Appearance.font.pixelSize.normal
+                color: root.colText
+                opacity: 0.85
+                style: Text.Raised
+                styleColor: Appearance.colors.colShadow
+            }
+        }
+    }
 
     WidgetCard {
         id: card
+        visible: !root.locked
         shape: root.cardShape
         cardStyle: root.cardStyle
         implicitWidth: 300
