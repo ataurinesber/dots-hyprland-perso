@@ -44,13 +44,20 @@ AbstractWidget {
     // Le placement auto (et le menu) changent x/y dans la config : on suit, même après un glisser
     Connections {
         target: root.configEntry
-        function onXChanged() { root.targetX = Math.max(0, Math.min(root.configEntry.x, root.scaledScreenWidth - root.width * root.userScale)); }
-        function onYChanged() { root.targetY = Math.max(0, Math.min(root.configEntry.y, root.scaledScreenHeight - root.height * root.userScale)); }
+        function onXChanged() { root.reclamp(); }
+        function onYChanged() { root.reclamp(); }
     }
+    // Recalé dans l'écran dès que la position voulue, la taille réglée ou la taille du contenu change
+    function reclamp() {
+        if (placementStrategy !== "free" || liveScale > 0) return;
+        targetX = Math.max(0, Math.min(configEntry.x, scaledScreenWidth - width * userScale));
+        targetY = Math.max(0, Math.min(configEntry.y, scaledScreenHeight - height * userScale));
+    }
+    onUserScaleChanged: reclamp()
     // Taille à l'écran, pour le placement auto
     function reportSize() { WidgetLayout.report(root.configEntryName, root.width, root.height); }
-    onWidthChanged: reportSize()
-    onHeightChanged: reportSize()
+    onWidthChanged: { reportSize(); reclamp(); }
+    onHeightChanged: { reportSize(); reclamp(); }
     Component.onCompleted: reportSize()
     visible: opacity > 0
     opacity: (GlobalStates.screenLocked && !visibleWhenLocked) ? 0 : 1

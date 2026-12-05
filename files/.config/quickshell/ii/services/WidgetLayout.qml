@@ -61,10 +61,11 @@ Singleton {
                 const positions = JSON.parse(text);
                 const ws = Config.options.background.widgets;
                 for (const key in positions) {
+                    // La taille d'abord : la position est calée sur la taille finale du widget
+                    if (Config.options.background.widgetsAutoScale) ws[key].scale = positions[key][2];
                     ws[key].placementStrategy = "free";
                     ws[key].x = positions[key][0];
                     ws[key].y = positions[key][1];
-                    if (Config.options.background.widgetsAutoScale) ws[key].scale = positions[key][2];
                 }
             }
         }

@@ -19,7 +19,7 @@ import cv2
 import numpy as np
 
 SCALE = 4  # analyse sur une image 4x plus petite : rapide et largement assez précis
-SCALES = [1.2, 1.1, 1.0, 0.9, 0.8, 0.7]  # tailles essayées avec --auto-scale
+SCALES = [1.1, 1.0, 0.95, 0.9, 0.85, 0.8]  # tailles essayées avec --auto-scale : UNE taille commune à tous les widgets
 CORNERS = ["tl", "tr", "bl", "br"]
 
 
@@ -131,16 +131,16 @@ def candidate_cost(lay, wdg, corner, orient, sc, calm, auto_scale):
     return c, w, h
 
 
-def greedy(busy, widgets, area, gap, fixed_rects, auto_scale, calm, first_choice=None):
+def greedy(busy, widgets, area, gap, fixed_rects, calm, first_choice=None, common_scale=None):
     lay = Layout(busy, area, gap, fixed_rects)
     for i, wdg in enumerate(widgets):
-        scales = SCALES if auto_scale else [wdg.get("scale", 1)]
+        scales = [common_scale] if common_scale else [wdg.get("scale", 1)]
         best = None
         for corner, orient in lay.options(0, 0):
             if i == 0 and first_choice and (corner, orient) != first_choice:
                 continue
             for sc in scales:
-                r = candidate_cost(lay, wdg, corner, orient, sc, calm, auto_scale)
+                r = candidate_cost(lay, wdg, corner, orient, sc, calm, False)
                 if r and (best is None or r[0] < best[0]):
                     best = (r[0], corner, orient, sc, r[1], r[2])
         if best is None:
@@ -184,10 +184,27 @@ def place(busy, widgets, top, bottom, side, gap, auto_scale=False):
     calm = float(np.percentile(busy, 35))
 
     # On essaie chaque coin/sens pour le premier widget, on garde l'organisation la moins gênante
-    layouts = [greedy(busy, movable, area, gap, fixed_rects, auto_scale, calm, (c, o))
-               for c in CORNERS for o in ("v", "h")]
-    layouts = [l for l in layouts if l is not None]
-    lay = min(layouts, key=lambda l: l.cost) if layouts else free_fallback(busy, movable, area, gap, fixed_rects)
+    def best_layout(common_scale=None):
+        # On essaie chaque coin/sens pour le premier widget, on garde l'organisation la moins gênante
+        found = [greedy(busy, movable, area, gap, fixed_rects, calm, (c, o), common_scale)
+                 for c in CORNERS for o in ("v", "h")]
+        found = [l for l in found if l is not None]
+        return min(found, key=lambda l: l.cost) if found else None
+
+    lay = None
+    if auto_scale and movable:
+        # Taille commune : la plus grande qui donne une disposition calme (harmonie entre widgets)
+        best_score = None
+        for sc in SCALES:
+            cand = best_layout(sc)
+            if cand is None:
+                continue
+            avg = cand.cost / len(movable)
+            score = avg + 0.15 * max(0.0, 1.0 - sc) + (0.10 * (sc - 1.0) if avg > calm else -0.02 * (sc - 1.0))
+            if best_score is None or score < best_score:
+                best_score, lay = score, cand
+    if lay is None:
+        lay = best_layout() or free_fallback(busy, movable, area, gap, fixed_rects)
     return {k: [v[0], v[1], round(v[2], 2)] for k, v in lay.result.items()}
 
 
