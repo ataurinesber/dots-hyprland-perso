@@ -27,6 +27,9 @@ echo "== Thème Matugen + anti-pub"
 spicetify config spotify_path "$SPOTIFY_DIR" prefs_path "$PREFS"
 spicetify config current_theme Matugen color_scheme Base
 spicetify config extensions adblock.js
+spicetify config experimental_features 0 home_config 0   # moins de code injecté : on ne garde que thème + anti-pub
+# Cache disque de Spotify plafonné à 1 Go (sinon il grossit sans limite)
+grep -q '^storage.size=' "$PREFS" && sed -i 's/^storage.size=.*/storage.size=1024/' "$PREFS" || echo 'storage.size=1024' >> "$PREFS"
 # Première fois : sauvegarde de Spotify d'origine puis application. Ensuite : simple réapplication.
 spicetify backup apply 2>/dev/null || spicetify apply
 

@@ -32,3 +32,4 @@ Images/Wallpaper
 .config/Claude/claude_desktop_config.json
 .claude/CLAUDE.md
 .claude/settings.json
+.config/spotify-launcher.conf
