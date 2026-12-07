@@ -344,7 +344,8 @@ Singleton {
         result = result.concat(launcherActionObjects);
 
         /// Math result, command, web search ///
-        if (Config.options.search.prefix.showDefaultActionsWithoutPrefix) {
+        // Pas de commande / calcul / recherche web quand on liste seulement les applis (préfixe « > »)
+        if (Config.options.search.prefix.showDefaultActionsWithoutPrefix && !root.query.startsWith(Config.options.search.prefix.app)) {
             if (!startsWithShellCommandPrefix)
                 result.push(commandResultObject);
             if (!startsWithNumber && !startsWithMathPrefix)

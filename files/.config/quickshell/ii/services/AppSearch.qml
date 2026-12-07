@@ -59,6 +59,9 @@ Singleton {
     }))
 
     function fuzzyQuery(search: string): var { // Idk why list<DesktopEntry> doesn't work
+        // Recherche vide (bouton « Toutes les applis » ou « > » seul) : toutes les applis par ordre alphabétique
+        if (search.trim() === "")
+            return list.slice().sort((a, b) => a.name.localeCompare(b.name, "fr", { sensitivity: "base" }));
         if (root.sloppySearch) {
             const results = list.map(obj => ({
                 entry: obj,

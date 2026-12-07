@@ -101,6 +101,19 @@ RowLayout {
         }
     }
 
+    IconToolbarButton { // Toutes les applis, par ordre alphabétique (= préfixe applis « > » sans texte)
+        Layout.topMargin: 4
+        Layout.bottomMargin: 4
+        onClicked: {
+            searchInput.text = Config.options.search.prefix.app;
+            searchInput.forceActiveFocus();
+        }
+        text: "apps"
+        StyledToolTip {
+            text: "Toutes les applis (A → Z)"
+        }
+    }
+
     IconToolbarButton {
         Layout.topMargin: 4
         Layout.bottomMargin: 4

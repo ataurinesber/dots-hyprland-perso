@@ -105,7 +105,7 @@
           "rowSplit": 0.5,
           "draftNonce": 0,
           "lastPrimaryCodeSession": {
-            "id": "local_dc1f5d22-df2f-4a56-be6e-03c1dd56272f",
+            "id": "local_f2fca45b-7ad4-4ede-a9b9-76de64b519fc",
             "type": "local"
           }
         },
@@ -117,7 +117,14 @@
       "epitaxy-transcript-links-chooser-seen": true,
       "epitaxy.lateViewDefault": false,
       "epitaxy-auto-mode-denial-count.fadecb6a-1305-409f-ab69-f0063a20fbd8": 2,
-      "autoResumeRateLimit.fadecb6a-1305-409f-ab69-f0063a20fbd8": {}
+      "autoResumeRateLimit.fadecb6a-1305-409f-ab69-f0063a20fbd8": {},
+      "epitaxy-serene-whistle-decided": {
+        "local_09950bc5-9dcd-455a-b1f8-57a25a6108bb": {
+          "base": "claude-sonnet-5-5",
+          "kept": true
+        }
+      },
+      "ultrathinkAvailable.claude-sonnet-5-5.fadecb6a-1305-409f-ab69-f0063a20fbd8": true
     }
   }
 }
