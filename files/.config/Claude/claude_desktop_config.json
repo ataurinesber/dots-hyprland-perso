@@ -105,7 +105,7 @@
           "rowSplit": 0.5,
           "draftNonce": 0,
           "lastPrimaryCodeSession": {
-            "id": "local_c8c28c7d-337a-4fb3-adbe-c74f00e9e76f",
+            "id": "local_479a102d-1839-4a80-8c6d-93c7910d382f",
             "type": "local"
           }
         },
@@ -116,7 +116,7 @@
       "epitaxy-transcript-links-in-preview": false,
       "epitaxy-transcript-links-chooser-seen": true,
       "epitaxy.lateViewDefault": false,
-      "epitaxy-auto-mode-denial-count.fadecb6a-1305-409f-ab69-f0063a20fbd8": 1,
+      "epitaxy-auto-mode-denial-count.fadecb6a-1305-409f-ab69-f0063a20fbd8": 2,
       "autoResumeRateLimit.fadecb6a-1305-409f-ab69-f0063a20fbd8": {}
     }
   }

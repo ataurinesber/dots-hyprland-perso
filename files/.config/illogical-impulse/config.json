@@ -82,7 +82,7 @@
         "randomCustomTheme": "alpes",
         "randomTheme": "custom",
         "thumbnailPath": "",
-        "wallpaperPath": "/home/ataurinesber/Images/Wallpaper/alpes-20261205-010526.png",
+        "wallpaperPath": "/home/ataurinesber/Images/Wallpaper/alpes-20261205-010532.jpg",
         "widgets": {
             "calendar": {
                 "cardShape": "arrondi",
@@ -133,7 +133,7 @@
                 "showOnlyWhenLocked": false,
                 "style": "digital",
                 "styleLocked": "digital",
-                "x": 24,
+                "x": 1436,
                 "y": 60
             },
             "media": {
@@ -170,7 +170,7 @@
                 "placementStrategy": "free",
                 "scale": 1,
                 "x": 1598,
-                "y": 326
+                "y": 740
             },
             "sysinfo": {
                 "cardShape": "arrondi",
@@ -178,8 +178,8 @@
                 "enable": true,
                 "placementStrategy": "free",
                 "scale": 1,
-                "x": 1576,
-                "y": 60
+                "x": 24,
+                "y": 738
             },
             "tasks": {
                 "cardShape": "arrondi",
@@ -223,8 +223,8 @@
                 "enable": true,
                 "placementStrategy": "free",
                 "scale": 1,
-                "x": 1596,
-                "y": 590
+                "x": 24,
+                "y": 488
             }
         },
         "widgetsAutoPlace": true,
