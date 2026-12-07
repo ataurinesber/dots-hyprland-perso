@@ -82,7 +82,7 @@
         "randomCustomTheme": "alpes",
         "randomTheme": "custom",
         "thumbnailPath": "",
-        "wallpaperPath": "/home/ataurinesber/Images/Wallpaper/alpes-20261204-204216.jpg",
+        "wallpaperPath": "/home/ataurinesber/Images/Wallpaper/alpes-20261205-010526.png",
         "widgets": {
             "calendar": {
                 "cardShape": "arrondi",
@@ -133,7 +133,7 @@
                 "showOnlyWhenLocked": false,
                 "style": "digital",
                 "styleLocked": "digital",
-                "x": 1447,
+                "x": 24,
                 "y": 60
             },
             "media": {
@@ -169,8 +169,8 @@
                 "enable": true,
                 "placementStrategy": "free",
                 "scale": 1,
-                "x": 24,
-                "y": 60
+                "x": 1598,
+                "y": 326
             },
             "sysinfo": {
                 "cardShape": "arrondi",
@@ -178,7 +178,7 @@
                 "enable": true,
                 "placementStrategy": "free",
                 "scale": 1,
-                "x": 1103,
+                "x": 1576,
                 "y": 60
             },
             "tasks": {
@@ -223,8 +223,8 @@
                 "enable": true,
                 "placementStrategy": "free",
                 "scale": 1,
-                "x": 779,
-                "y": 60
+                "x": 1596,
+                "y": 590
             }
         },
         "widgetsAutoPlace": true,
@@ -256,7 +256,8 @@
             "memoryWarningThreshold": 95,
             "swapWarningThreshold": 85
         },
-        "screenList": [],
+        "screenList": [
+        ],
         "showBackground": true,
         "tooltips": {
             "clickToShow": false
@@ -326,7 +327,8 @@
         "height": 60,
         "hoverRegionHeight": 2,
         "hoverToReveal": true,
-        "ignoredAppRegexes": [],
+        "ignoredAppRegexes": [
+        ],
         "monochromeIcons": false,
         "pinnedApps": [
             "org.kde.dolphin",

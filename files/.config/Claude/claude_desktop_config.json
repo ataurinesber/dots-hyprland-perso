@@ -20,7 +20,7 @@
     "customShortcutsLatched": true,
     "errorReportsToIntakeLatched": true,
     "runRecordsToIntakeLatched": true,
-    "sidebarMode": "epitaxy",
+    "sidebarMode": "chat",
     "bypassPermissionsGateByAccount": {
       "fadecb6a-1305-409f-ab69-f0063a20fbd8": false
     },
