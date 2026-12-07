@@ -251,8 +251,8 @@ Singleton {
                     if (!entry.runInTerminal)
                         entry.execute();
                     else {
-                        // Probably needs more proper escaping, but this will do for now
-                        Quickshell.execDetached(["bash", '-c', `${Config.options.apps.terminal} -e '${StringUtils.shellSingleQuoteEscape(entry.command.join(' '))}'`]);
+                        // Chaque argument est cité séparément : une commande avec arguments (ex. « bash -c … ») reste exécutable
+                        Quickshell.execDetached(["bash", '-c', `${Config.options.apps.terminal} -e ${entry.command.map(a => `'${StringUtils.shellSingleQuoteEscape(a)}'`).join(' ')}`]);
                     }
                 },
                 comment: entry.comment,
@@ -268,7 +268,7 @@ Singleton {
                             if (!action.runInTerminal)
                                 action.execute();
                             else {
-                                Quickshell.execDetached(["bash", '-c', `${Config.options.apps.terminal} -e '${StringUtils.shellSingleQuoteEscape(action.command.join(' '))}'`]);
+                                Quickshell.execDetached(["bash", '-c', `${Config.options.apps.terminal} -e ${action.command.map(a => `'${StringUtils.shellSingleQuoteEscape(a)}'`).join(' ')}`]);
                             }
                         }
                     });
