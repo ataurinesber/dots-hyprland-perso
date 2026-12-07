@@ -82,7 +82,7 @@
         "randomCustomTheme": "alpes",
         "randomTheme": "custom",
         "thumbnailPath": "",
-        "wallpaperPath": "/home/ataurinesber/Images/Wallpaper/alpes-20261205-010532.jpg",
+        "wallpaperPath": "/home/ataurinesber/Images/Wallpaper/26357-pink-mountains-wallpaper-top-free-pink-mountains-background.jpg",
         "widgets": {
             "calendar": {
                 "cardShape": "arrondi",
@@ -133,8 +133,8 @@
                 "showOnlyWhenLocked": false,
                 "style": "digital",
                 "styleLocked": "digital",
-                "x": 1436,
-                "y": 60
+                "x": 1491,
+                "y": 713
             },
             "media": {
                 "cardShape": "arrondi",
@@ -170,7 +170,7 @@
                 "placementStrategy": "free",
                 "scale": 1,
                 "x": 1598,
-                "y": 740
+                "y": 449
             },
             "sysinfo": {
                 "cardShape": "arrondi",
@@ -224,7 +224,7 @@
                 "placementStrategy": "free",
                 "scale": 1,
                 "x": 24,
-                "y": 488
+                "y": 60
             }
         },
         "widgetsAutoPlace": true,
@@ -338,8 +338,9 @@
             "kitty",
             "discord",
             "com.valvesoftware.Steam",
-            "org.gnome.software",
-            "spotify"
+            "spotify",
+            "epicgameslauncher",
+            "com.valvesoftware.steam"
         ],
         "pinnedOnStartup": true
     },
