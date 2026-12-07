@@ -338,9 +338,8 @@
             "kitty",
             "discord",
             "com.valvesoftware.Steam",
-            "spotify",
             "epicgameslauncher",
-            "com.valvesoftware.steam"
+            "spotify"
         ],
         "pinnedOnStartup": true
     },
