@@ -20,7 +20,7 @@
     "customShortcutsLatched": true,
     "errorReportsToIntakeLatched": true,
     "runRecordsToIntakeLatched": true,
-    "sidebarMode": "chat",
+    "sidebarMode": "epitaxy",
     "bypassPermissionsGateByAccount": {
       "fadecb6a-1305-409f-ab69-f0063a20fbd8": false
     },
@@ -105,7 +105,7 @@
           "rowSplit": 0.5,
           "draftNonce": 0,
           "lastPrimaryCodeSession": {
-            "id": "local_f2fca45b-7ad4-4ede-a9b9-76de64b519fc",
+            "id": "local_c8c28c7d-337a-4fb3-adbe-c74f00e9e76f",
             "type": "local"
           }
         },
