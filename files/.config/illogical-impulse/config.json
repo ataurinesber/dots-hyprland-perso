@@ -339,8 +339,7 @@
             "discord",
             "com.valvesoftware.Steam",
             "epicgameslauncher",
-            "spotify",
-            "com.valvesoftware.steam"
+            "spotify"
         ],
         "pinnedOnStartup": true
     },
