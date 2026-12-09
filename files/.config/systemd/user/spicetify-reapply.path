@@ -1,0 +1,9 @@
+[Unit]
+Description=Réapplique Spicetify quand une mise à jour de Spotify l'efface
+
+[Path]
+# Ce fichier n'existe que si Spotify vient d'être (ré)installé sans Spicetify
+PathExists=%h/.local/share/spotify-launcher/install/usr/share/spotify/Apps/xpui.spa
+
+[Install]
+WantedBy=default.target

@@ -1,3 +1,4 @@
+spicetify-reapply.path
 nso-gc.service
 openrazer-daemon.service
 rclone-gdrive.service

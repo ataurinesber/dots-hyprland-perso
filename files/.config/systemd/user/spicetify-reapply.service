@@ -1,0 +1,8 @@
+[Unit]
+Description=Réapplique Spicetify (thème Matugen + anti-pub) après une mise à jour de Spotify
+
+[Service]
+Type=oneshot
+# Laisse spotify-launcher finir d'extraire la mise à jour
+ExecStartPre=/usr/bin/sleep 5
+ExecStart=/usr/bin/spicetify -q backup apply
