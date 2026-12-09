@@ -82,7 +82,7 @@
         "randomCustomTheme": "alpes",
         "randomTheme": "drawnmountain",
         "thumbnailPath": "",
-        "wallpaperPath": "/home/ataurinesber/Images/Wallpaper/113869-pink-mountains-wallpaper-top-free-pink-mountains-background.jpg",
+        "wallpaperPath": "/home/ataurinesber/Images/Wallpaper/alpes-20261204-204216.jpg",
         "widgets": {
             "calendar": {
                 "cardShape": "arrondi",
@@ -133,7 +133,7 @@
                 "showOnlyWhenLocked": false,
                 "style": "digital",
                 "styleLocked": "digital",
-                "x": 24,
+                "x": 1470,
                 "y": 60
             },
             "media": {
@@ -169,7 +169,7 @@
                 "enable": true,
                 "placementStrategy": "free",
                 "scale": 1,
-                "x": 520,
+                "x": 1148,
                 "y": 60
             },
             "sysinfo": {
@@ -178,7 +178,7 @@
                 "enable": true,
                 "placementStrategy": "free",
                 "scale": 1,
-                "x": 1576,
+                "x": 24,
                 "y": 60
             },
             "tasks": {
@@ -223,7 +223,7 @@
                 "enable": true,
                 "placementStrategy": "free",
                 "scale": 1,
-                "x": 842,
+                "x": 824,
                 "y": 60
             }
         },
