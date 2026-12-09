@@ -82,7 +82,7 @@
         "randomCustomTheme": "alpes",
         "randomTheme": "drawnmountain",
         "thumbnailPath": "",
-        "wallpaperPath": "/home/ataurinesber/Images/Wallpaper/251471-wallpaper-4k-winter-mountains-hd-cold-mountains-winter.jpg",
+        "wallpaperPath": "/home/ataurinesber/Images/Wallpaper/113869-pink-mountains-wallpaper-top-free-pink-mountains-background.jpg",
         "widgets": {
             "calendar": {
                 "cardShape": "arrondi",
@@ -169,7 +169,7 @@
                 "enable": true,
                 "placementStrategy": "free",
                 "scale": 1,
-                "x": 496,
+                "x": 520,
                 "y": 60
             },
             "sysinfo": {
@@ -223,8 +223,8 @@
                 "enable": true,
                 "placementStrategy": "free",
                 "scale": 1,
-                "x": 1596,
-                "y": 754
+                "x": 842,
+                "y": 60
             }
         },
         "widgetsAutoPlace": true,
