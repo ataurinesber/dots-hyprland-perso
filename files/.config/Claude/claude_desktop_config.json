@@ -20,7 +20,7 @@
     "customShortcutsLatched": true,
     "errorReportsToIntakeLatched": true,
     "runRecordsToIntakeLatched": true,
-    "sidebarMode": "epitaxy",
+    "sidebarMode": "chat",
     "bypassPermissionsGateByAccount": {
       "fadecb6a-1305-409f-ab69-f0063a20fbd8": false
     },
@@ -128,7 +128,8 @@
           "kept": true
         }
       },
-      "ultrathinkAvailable.claude-sonnet-5-5.fadecb6a-1305-409f-ab69-f0063a20fbd8": true
+      "ultrathinkAvailable.claude-sonnet-5-5.fadecb6a-1305-409f-ab69-f0063a20fbd8": true,
+      "epitaxy-preview-page-tool-bar-shown": false
     }
   }
 }

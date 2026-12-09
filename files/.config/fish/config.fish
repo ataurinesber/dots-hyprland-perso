@@ -74,3 +74,7 @@ if status is-interactive
     alias negro='open "https://youtu.be/RvMKgD6xh7s?si=8lkYlXczbFvBIJxh"'
 end
 starship init fish | source
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/home/ataurinesber/.local/bin" $PATH

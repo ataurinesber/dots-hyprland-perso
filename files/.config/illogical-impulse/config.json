@@ -82,7 +82,7 @@
         "randomCustomTheme": "alpes",
         "randomTheme": "drawnmountain",
         "thumbnailPath": "",
-        "wallpaperPath": "/home/ataurinesber/Images/Wallpaper/alpes-20261204-204232.png",
+        "wallpaperPath": "/home/ataurinesber/Images/Wallpaper/251471-wallpaper-4k-winter-mountains-hd-cold-mountains-winter.jpg",
         "widgets": {
             "calendar": {
                 "cardShape": "arrondi",
@@ -169,7 +169,7 @@
                 "enable": true,
                 "placementStrategy": "free",
                 "scale": 1,
-                "x": 802,
+                "x": 496,
                 "y": 60
             },
             "sysinfo": {
@@ -178,7 +178,7 @@
                 "enable": true,
                 "placementStrategy": "free",
                 "scale": 1,
-                "x": 458,
+                "x": 1576,
                 "y": 60
             },
             "tasks": {
@@ -224,7 +224,7 @@
                 "placementStrategy": "free",
                 "scale": 1,
                 "x": 1596,
-                "y": 60
+                "y": 754
             }
         },
         "widgetsAutoPlace": true,
