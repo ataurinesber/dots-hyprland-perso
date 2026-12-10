@@ -30,3 +30,10 @@ Le message d'ordre contient : l'objectif, les fichiers concernés (chemins), les
 ## Limites
 - Aucun commit, push, publication ou message envoyé sans que je le demande.
 - Pas de secrets dans ce qui part chez OpenAI, Google ou GitHub.
+
+# Mémoire partagée avec Antigravity (`ObsidianMemoryCoffreForAI`)
+- Coffre Obsidian partagé sur Google Drive : `~/GoogleDrive/ObsidianMemoryCoffreForAI` (symlink `~/ObsidianMemoryCoffreForAI`, ou le dossier `ObsidianMemoryCoffreForAI` dans Google Drive sur un autre PC). Lire `README.md` à la racine du coffre.
+- **Avant tout nouveau projet** : lister `ObsidianMemoryCoffreForAI/`. Si un projet similaire existe déjà (créé par Antigravity/Gemini), réutiliser ce dossier.
+- **Séparation par agent** : dans `<nom-du-projet>/`, lire `Antigravity-Memoire/` et `Claude-Memoire/` pour récupérer le contexte, mais **écrire uniquement dans `Claude-Memoire/`** (avec `etat.md` daté : objectif, décisions, fait, blocages, prochaines étapes). Ne jamais modifier `Antigravity-Memoire/`.
+- **À faire dès le retour d'abonnement (vendredi)** : rapatrier dans `<nom-du-projet>/Claude-Memoire/` l'état et le contexte de tous les projets déjà commencés avec Claude auparavant.
+- Aucun secret, token ou mot de passe dans le coffre.
