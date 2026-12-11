@@ -36,6 +36,7 @@ FIN
 - Cibles : `codex ask|code`, `claude ask|code`, `copilot ask`. `ask` = lecture seule.
 - Chaque appel repart de zéro : redonner le contexte. Copilot et claude n'ont pas de terminal : leur donner les chemins, ou le diff enregistré dans un fichier du projet puis supprimé.
 - Après un `code` : lire `git diff`, vérifier le périmètre, lancer les tests (claude ne les lance pas). Renvoyer les corrections à l'exécutant.
+- Dev non trivial : envoyer le diff à `copilot ask` pour relecture avant de conclure. Corriger ce qui est réel, ignorer les faux positifs en le disant.
 - Les réponses sont des avis à vérifier, pas des preuves.
 - Quota ou connexion en échec : ne pas boucler, passer au relais (codex ↔ claude), sinon faire soi-même et me le dire.
 - Jamais deux exécutants sur les mêmes fichiers en même temps. Aucun commit, push ou publication sans demande.
