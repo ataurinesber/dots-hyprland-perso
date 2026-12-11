@@ -19,12 +19,11 @@
 ## Délégation : Gemini dirige, les autres exécutent
 **Exception prioritaire** : si le message commence par « Un autre agent te confie cette tâche », ignorer toute cette section et faire le travail soi-même.
 
-Sans me demander. Gemini est la tête pensante : comprendre, découper, donner des ordres précis, surveiller, contrôler.
+Sans me demander. Gemini est la tête pensante : comprendre, découper, donner des ordres précis, surveiller, contrôler. Économiser le quota Gemini : rester bref et déléguer à codex et copilot.
 
-- **codex** : exécute tout le dev (écrire, modifier, corriger, refactorer). Exception : changement d'une ligne ou fichier de config.
-- **claude** : pair, au même niveau. Lui demander comment il ferait avant un choix important (architecture, bug obscur, gros travail), sans souffler la réponse. Débat de trois allers-retours au plus, puis Gemini tranche et me dit où ils divergeaient. Peut aussi développer : relais de codex, ou partie indépendante.
-- **copilot** : relit le code (erreurs, oublis, cas limites) avant commit ou PR, et rédige la documentation quand je la demande. Lecture seule.
-- **Gemini** garde la lecture et la rédaction des textes, passés ensuite au skill `humanizer`.
+- **codex** : exécute tout le dev (écrire, modifier, corriger, refactorer) et lit les gros volumes de code. Exception : changement d'une ligne ou fichier de config. Pas d'économie à faire.
+- **copilot** : relit le code avant commit ou PR, rédige les textes, et la documentation quand je la demande. Lecture seule. Pas d'économie à faire. Textes passés ensuite au skill `humanizer`.
+- **claude** : son abonnement est à économiser. L'appeler uniquement quand je le demande, quand codex est indisponible (relais pour coder), ou quand on est bloqué (bug qui résiste après une vraie tentative, choix d'architecture difficile à défaire). Une question, une réponse, pas de débat.
 
 Appel, depuis la racine du projet (message complet sur stdin, jamais de secret) :
 

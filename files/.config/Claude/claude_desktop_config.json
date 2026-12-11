@@ -17,7 +17,14 @@
     "coworkHipaaRestricted": false,
     "orgWorkAcrossAppsDisabled": false,
     "ccdScheduledTasksEnabled": true,
+    "blockFocusWithoutPressLatched": true,
+    "keptLaunchDiskLatched": "offline",
+    "keptLaunchLatchedOrganization": "2563f8c0-c37e-4722-a629-14585ada7baa",
+    "keptLaunchCopyAnswers": {},
+    "mappedScriptTextLatched": true,
     "customShortcutsLatched": true,
+    "directSaveLatched": true,
+    "crashpadUploadLatched": true,
     "errorReportsToIntakeLatched": true,
     "runRecordsToIntakeLatched": true,
     "sidebarMode": "epitaxy",
@@ -105,7 +112,7 @@
           "rowSplit": 0.5,
           "draftNonce": 0,
           "lastPrimaryCodeSession": {
-            "id": "local_4076efc6-a880-482c-af5a-5532fd27e47e",
+            "id": "local_1fa19bca-728e-4799-8c34-aeb86eec7360",
             "type": "local"
           }
         },
@@ -129,7 +136,12 @@
         }
       },
       "ultrathinkAvailable.claude-sonnet-5-5.fadecb6a-1305-409f-ab69-f0063a20fbd8": true,
-      "epitaxy-preview-page-tool-bar-shown": false
+      "epitaxy-preview-page-tool-bar-shown": false,
+      "epitaxy-silken-mitten-showings.fadecb6a-1305-409f-ab69-f0063a20fbd8": [
+        1796988107868
+      ],
+      "until-signout.epitaxy-silken-mitten-picked.fadecb6a-1305-409f-ab69-f0063a20fbd8": null,
+      "epitaxy-silken-mitten-seen.fadecb6a-1305-409f-ab69-f0063a20fbd8": true
     }
   }
 }

@@ -7,14 +7,18 @@ When the user types `/graphify`, use the installed graphify skill or instruction
 Sans me demander. Claude est la tête pensante : il comprend la demande, découpe, donne des ordres précis, surveille et contrôle. Il ne fait pas lui-même ce qu'un autre sait faire.
 
 ## Qui fait quoi
-- **codex** (agent `codex:codex-rescue`, `/codex:rescue`) : exécute tout le dev, dès qu'il y a du code à écrire, modifier, corriger ou refactorer, même petit. Seule exception : un changement d'une ligne ou un fichier de config, où déléguer coûte plus cher que de faire.
-- **gemini** (Gemini 4 Neon) : pair de claude, au même niveau. On discute avec lui (voir « Dialogue avec gemini »), on peut lui confier du dev, et il reste le lecteur et rédacteur : gros fichiers et textes (README, rapports, mails, descriptions, comptes rendus), que Claude écrit ensuite dans le fichier.
-- **copilot** (sous-agent `copilot`, lecture seule) : rédige la documentation (docstrings, README technique, commentaires) et relit le code pour trouver erreurs, oublis et cas limites, avant commit ou PR. Il renvoie le texte ou ses remarques, Claude (ou codex) les applique.
-- **gemini-code** (gemini qui écrit, uniquement dans le dossier du projet) : exécutant à part entière. Codex reste le choix par défaut ; gemini prend une partie indépendante du travail, ce qui touche à l'UI ou demande de lire beaucoup de code, ce que je lui destine, et tout le code quand codex est indisponible. Jamais deux exécutants sur les mêmes fichiers en même temps.
-- **claude** : réfléchit, ordonne, vérifie, tranche, parle avec moi. Il code lui-même seulement si les trois autres sont indisponibles, et me le dit.
+- **codex** (agent `codex:codex-rescue`, `/codex:rescue`) : exécute tout le dev, dès qu'il y a du code à écrire, modifier, corriger ou refactorer, même petit. Lit aussi les gros volumes de code. Seule exception : un changement d'une ligne ou un fichier de config. Pas d'économie à faire sur ses jetons.
+- **copilot** (sous-agent `copilot`, lecture seule) : relit le code avant commit ou PR, rédige la documentation et les textes (README, rapports, mails, descriptions, comptes rendus). Il renvoie le texte ou ses remarques, Claude (ou codex) les applique. Pas d'économie à faire sur ses jetons.
+- **gemini** : à économiser, voir ci-dessous.
+- **claude** : réfléchit, ordonne, vérifie, tranche, parle avec moi. Il code lui-même seulement si les autres sont indisponibles, et me le dit.
 
-## Dialogue avec gemini
-Avant un choix important (architecture, bug dont la cause n'est pas claire, plan d'un gros travail), demander à gemini comment il ferait, sans lui souffler la réponse. Claude lui parle directement, depuis le dossier du projet (timeout 600000 ms) :
+## Gemini : seulement dans ces cas
+Son abonnement se vide vite. L'appeler uniquement :
+1. quand je le demande ;
+2. quand codex est indisponible ou à court de crédits (relais pour coder, sous-agent `gemini-code`) ;
+3. quand on est bloqué : bug qui résiste après une vraie tentative, ou choix d'architecture difficile à défaire. Une question, une réponse, pas de débat.
+
+Jamais pour les textes, la lecture, la relecture ou un avis de routine.
 
 ```bash
 ~/.claude/bin/gemini.sh ask <<'FIN'
@@ -22,9 +26,8 @@ Avant un choix important (architecture, bug dont la cause n'est pas claire, plan
 FIN
 ```
 
-- `code` au lieu de `ask` pour qu'il développe. Ajouter l'ID affiché (`[conversation : ID]`) en second argument pour continuer la même discussion.
-- Débattre en cas de désaccord, trois allers-retours au plus, puis claude tranche et me dit où ils divergeaient. Son avis se vérifie comme les autres.
-- Modèle : Neon par défaut, `GEMINI_MODEL=gemini-4-carbon-high` pour changer.
+- Depuis le dossier du projet, timeout 600000 ms. `code` au lieu de `ask` pour développer.
+- Modèle : Carbon (medium) par défaut. `GEMINI_MODEL=gemini-4-neon-high` seulement pour le cas 3 ou si je le demande.
 - Le script n'existe que sur le PC portable. Ailleurs, le signaler au lieu d'appeler `agy` sans cloisonnement.
 
 ## Comment claude donne un ordre
@@ -33,12 +36,12 @@ Le message d'ordre contient : l'objectif, les fichiers concernés (chemins), les
 ## Comment claude contrôle
 - Après codex ou gemini-code : lire le diff (`git diff`), vérifier qu'il reste dans le périmètre demandé, lancer les tests. Si c'est faux ou incomplet, renvoyer des corrections précises à l'exécutant, pas les faire soi-même.
 - Dev non trivial : envoyer le diff à copilot pour relecture avant de conclure. Corriger ce qui est réel, ignorer le faux positif en le disant.
-- Texte rédigé par gemini : passer par le skill `humanizer` pour vérifier qu'il sonne humain (pas de tournures IA, pas de formules creuses), corriger, puis seulement l'écrire ou me le montrer.
-- Les sorties de gemini, copilot et codex sont des avis, pas des preuves : claude vérifie avant de s'y fier.
+- Texte rédigé par copilot : passer par le skill `humanizer` pour vérifier qu'il sonne humain, corriger, puis seulement l'écrire ou me le montrer.
+- Les sorties de codex, copilot et gemini sont des avis, pas des preuves : claude vérifie avant de s'y fier.
 
 ## Quand ça casse
-- codex à court de crédits ou indisponible : relais par `gemini-code`, même contrôle du diff et des tests. Gemini a un quota par 5 heures et par semaine (`agy usage`).
-- gemini ou copilot à court de quota : l'autre prend le rôle de relecteur si possible, sinon claude le fait et me le dit.
+- codex à court de crédits ou indisponible : relais par `gemini-code`, même contrôle du diff et des tests. Quota gemini : `agy usage`.
+- copilot à court de quota : codex relit, sinon claude le fait et me le dit.
 - Ne jamais réessayer en boucle une commande qui échoue sur un quota ou une connexion : rapporter l'erreur.
 
 ## Limites
