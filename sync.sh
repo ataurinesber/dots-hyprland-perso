@@ -47,7 +47,7 @@ systemctl --user list-unit-files --state=enabled --no-legend 2>/dev/null | awk '
 
 # 4. Garde-fou : aucun secret (clé d'API, jeton, clé privée) ne doit partir sur GitHub
 # Motifs dans secret-patterns.txt (un par ligne)
-if hits="$(grep -rIlE -f secret-patterns.txt files zen system packages 2>/dev/null)"; then
+if hits="$(grep -rInE -f secret-patterns.txt files zen system packages 2>/dev/null | grep -vE 'your_api_key(_here)?' | cut -d: -f1 | sort -u)" && [ -n "$hits" ]; then
     echo "SECRET DÉTECTÉ, rien n'est envoyé. Fichiers :"; echo "$hits"
     notify "Synchro des dots bloquée" "Un secret a été détecté dans : $(echo "$hits" | head -3 | tr '\n' ' ')"
     exit 1

@@ -106,5 +106,5 @@ systemctl --user enable --now dots-sync.timer
 
 echo
 echo "Terminé ! Redémarre (ou déconnecte-toi) puis choisis Hyprland."
-echo "À refaire à la main : te connecter dans Mailspring, Discord, Claude et JetBrains Toolbox (identifiants non sauvegardés)."
+echo "À refaire à la main : te connecter dans Mailspring, Discord, Claude, Antigravity (réinstaller les plugins Marketplace Google/Chrome DevTools et mcp_config.json) et JetBrains Toolbox (identifiants non sauvegardés)."
 echo "Change de fond d'écran une fois (Super+Ctrl+T) pour régénérer les couleurs du thème."

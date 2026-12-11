@@ -1,0 +1,44 @@
+{
+  "security": {
+    "auth": {
+      "selectedType": "gemini-api-key"
+    }
+  },
+  "mcpServers": {
+    "git": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-git"
+      ]
+    },
+    "fs": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "./src"
+      ]
+    },
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ]
+    }
+  },
+  "model": {
+    "name": "gemini-2.5-flash",
+    "maxSessionTurns": 100,
+    "compressionThreshold": 0.6
+  },
+  "context": {
+    "fileFiltering": {
+      "respectGitIgnore": true
+    }
+  },
+  "ide": {
+    "hasSeenNudge": true
+  }
+}

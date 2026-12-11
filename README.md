@@ -34,7 +34,7 @@ Le script :
 | Scripts perso (manettes, Bluetooth…) | `files/.local/bin` |
 | Services utilisateur (manettes, rclone, nettoyage) | `files/.config/systemd/user` |
 | VS Code : réglages, snippets, extensions | `files/.var/app/com.visualstudio.code/…`, `packages/vscode-extensions.txt` |
-| Discord, Claude (réglages, sans identifiants) | `files/.config/discord`, `files/.config/Claude`, `files/.claude` |
+| Discord, Claude, Antigravity (réglages et skills locaux, sans identifiants ni `mcp_config.json`) | `files/.config/discord`, `files/.config/Claude`, `files/.claude`, `files/.gemini` |
 | Zen Browser (transparence, couleurs) | `zen/` |
 | Écran de connexion SDDM en Wayland | `system/` |
 
