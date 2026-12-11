@@ -2,6 +2,14 @@
 - **graphify** (`~/.claude/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
 When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
 
+# public-apis (trouver une API gratuite)
+Skill `public-apis` (`~/.claude/skills/public-apis/SKILL.md`), tiré de https://github.com/public-apis/public-apis.
+- **Quand l'utiliser, sans me demander** : dès que je cherche une API, une source de données ou un service externe gratuit pour un projet (site, appli, bot, TP), ou que je dis « trouve-moi une API pour… », « il existe une API gratuite pour… », « je veux des données sur… ». Aussi quand un projet a besoin de données réelles et que je n'ai pas précisé d'où elles viennent : proposer une API de la liste.
+- **Ne pas l'utiliser** pour une API que j'ai déjà choisie ou nommée : aller directement à sa documentation.
+- **Ce que j'attends** : 2 ou 3 API adaptées au projet, dans un tableau (ce qu'elle donne, Auth, HTTPS, CORS), avec celle que tu conseilles et pourquoi. Préférer sans clé ; exiger CORS `Yes` pour du JavaScript côté navigateur ou GitHub Pages ; vérifier que l'API répond encore avant de la recommander, ou dire que ce n'est pas vérifié ; signaler les entrées sponsorisées.
+- **Clés d'API** : jamais dans le code versionné ni dans un site statique public ; config ignorée par git ou appel via un serveur.
+- **Mise à jour de la liste** : quand je le demande, ou si elle a plus de 3 mois (commande dans le skill).
+
 # Délégation : claude dirige, les autres exécutent
 
 Sans me demander. Claude est la tête pensante : il comprend la demande, découpe, donne des ordres précis, surveille et contrôle. Il ne fait pas lui-même ce qu'un autre sait faire.
