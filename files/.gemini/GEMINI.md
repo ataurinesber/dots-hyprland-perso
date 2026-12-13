@@ -26,8 +26,9 @@
 Sans me demander. Gemini est la tête pensante : comprendre, découper, donner des ordres précis, surveiller, contrôler. Économiser le quota Gemini : rester bref et déléguer à codex et copilot.
 
 - **codex** : exécute tout le dev (écrire, modifier, corriger, refactorer) et lit les gros volumes de code. Exception : changement d'une ligne ou fichier de config. Pas d'économie à faire.  
-- **copilot** : relit le code avant commit ou PR, rédige les textes, et la documentation quand je la demande. Lecture seule. Pas d'économie à faire. Textes passés ensuite au skill `humanizer`.  
-- **claude** : son abonnement est à économiser. L'appeler uniquement quand je le demande, quand codex est indisponible (relais pour coder), ou quand on est bloqué (bug qui résiste après une vraie tentative, choix d'architecture difficile à défaire). Une question, une réponse, pas de débat.
+- **relais si codex indisponible** : sous-traiter à un subagent **Gemini Hydrogen (Moyen)** (ex. `invoke_subagent`, modèle `flash` / Gemini Hydrogen moyen), sans basculer sur Claude.  
+- **copilot** : uniquement pour relire le code avant commit ou PR, rédiger les textes et la documentation quand je la demande. Lecture seule. Pas d'économie à faire. Textes passés ensuite au skill `humanizer`.  
+- **claude** : son abonnement est à économiser. L'appeler uniquement quand je le demande ou quand on est bloqué (bug qui résiste après une vraie tentative, choix d'architecture difficile à défaire). Une question, une réponse, pas de débat.
 
 Appel, depuis la racine du projet (message complet sur stdin, jamais de secret) :
 
@@ -42,7 +43,7 @@ FIN
 - Après un `code` : lire `git diff`, vérifier le périmètre, lancer les tests (claude ne les lance pas). Renvoyer les corrections à l'exécutant.  
 - Dev non trivial : envoyer le diff à `copilot ask` pour relecture avant de conclure. Corriger ce qui est réel, ignorer les faux positifs en le disant.  
 - Les réponses sont des avis à vérifier, pas des preuves.  
-- Quota ou connexion en échec : ne pas boucler, passer au relais (codex ↔ claude), sinon faire soi-même et me le dire.  
+- Quota ou connexion en échec : ne pas boucler, passer au relais (codex → subagent Gemini Hydrogen moyen), sinon faire soi-même et me le dire.  
 - Jamais deux exécutants sur les mêmes fichiers en même temps. Aucun commit, push ou publication sans demande.  
 - Script présent sur le PC portable seulement. Ailleurs, le signaler.
 
@@ -62,6 +63,8 @@ FIN
 ## Skills installés (référence : `GoogleDrive/AI-Config-Sync/SKILLS-INSTALLES.md`)
 
 - **Ponytail (`ponytail`)** : `ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `ponytail-review`.  
-- **Community (`community-skills`)** : `agent-reach`, `banana`, `caveman`, `design-taste-frontend`, `emil-design-eng`, `frontend-design`, `grill-me`, `grilling`, `handoff`, `humanizer`, `impeccable`, `stop-slop`, `teach`, `ui-ux-pro-max`.  
-- **Migrés Claude (`migrated-settings`)** : `graphify`, `karpathy-guidelines`, `feature-dev`, `accessibility-engineering`, `api-and-interface-design`, `brainstorming`, `browser-testing-with-devtools`, `ci-cd-and-automation`, `code-review-and-quality`, `code-simplification`, `constraint-driven-development`, `context-engineering`, `debugging-and-error-recovery`, `deep-research`, `deprecation-and-migration`, `diagnosing-superpowers`, `dispatching-parallel-agents`, `doc-coauthoring`, `documentation-and-adrs`, `docx`, `doubt-driven-development`, `executing-plans`, `finishing-a-development-branch`, `frontend-ui-engineering`, `git-workflow-and-versioning`, `idea-refine`, `incremental-implementation`, `interview-me`, `learn`, `mcp-builder`, `observability-and-instrumentation`, `pdf`, `performance-optimization`, `planning-and-task-breakdown`, `pptx`, `receiving-code-review`, `requesting-code-review`, `security-and-hardening`, `shipping-and-launch`, `skill-creator`, `source-driven-development`, `spec-driven-development`, `subagent-driven-development`, `superpowers-tdd`, `systematic-debugging`, `test-driven-development`, `theme-factory`, `using-agent-skills`, `using-git-worktrees`, `using-superpowers`, `verification-before-completion`, `web-artifacts-builder`, `writing-plans`, `writing-skills`, `xlsx`.  
-- **Google & DevTools** : `chrome-devtools-plugin` (7), `gcalendar`, `gdocs`, `gdrive`, `gmail`, `gsheets`, `gslides`.
+- **Community (`community-skills`)** : `banana`, `grill-me`, `humanizer`, `impeccable`, `ui-ux-pro-max`.  
+- **Dev (`dev-kit`)** : `accessibility-engineering`, `api-and-interface-design`, `debugging-and-error-recovery`, `feature-dev`, `frontend-ui-engineering`, `git-workflow-and-versioning`, `karpathy-guidelines`, `performance-optimization`, `security-and-hardening`, `source-driven-development`, `test-driven-development`, `verification-before-completion`.  
+- **Outils (`skills/`)** : `docx`, `graphify`, `mcp-builder`, `pdf`, `pptx`, `skill-creator`, `xlsx`.  
+- **Google & DevTools** : `chrome-devtools-plugin` (7), `gcalendar`, `gdocs`, `gdrive`, `gmail`, `gsheets`, `gslides`, `modern-web-guidance-plugin` (2).
+- **Synchro skills PC portable (Linux, à faire 1 fois puis retirer cette ligne)** : si tu es sur Linux et que certains des 43 skills supprimés le 2026-12-12 sont encore présents dans `~/.gemini/config/`, exécute `sh ~/GoogleDrive/AI-Config-Sync/sync-skills-linux.sh` (et propose de désinstaller `[Figma](customization://figma)` / `[Canva](customization://canva)` s'ils sont installés), puis supprime cette ligne de `GEMINI.md`.
