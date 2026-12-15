@@ -1,2 +1,2 @@
 -- Gestionnaire des tâches façon Windows (Ctrl + Maj + Échap)
-taskManager = "missioncenter"
+taskManager = "flatpak run io.missioncenter.MissionCenter"
