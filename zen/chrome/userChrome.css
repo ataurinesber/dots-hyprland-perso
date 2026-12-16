@@ -3,26 +3,26 @@
 
 /* Voile sous l'interface Zen (la transparence Linux reste active) : couleur de fond du thème, opacité ~85 % */
 #main-window[windowtype="navigator:browser"]:not([popup-window]) {
-  background: #1b1015d9 !important;
+  background: #18120ed9 !important;
 }
 
 :root {
-  --zen-primary-color: #ffafd2 !important;
-  --zen-colors-primary: #f45dad !important;
+  --zen-primary-color: #ffb77d !important;
+  --zen-colors-primary: #c88042 !important;
   --zen-colors-primary-foreground: #000000 !important;
-  --zen-colors-secondary: #732f51 !important;
-  --zen-colors-tertiary: #281c21 !important;
-  --zen-colors-border: #564149 !important;
-  --zen-colors-hover-bg: #33262b !important;
-  --zen-colors-input-bg: #24181d !important;
-  --zen-accent-button-background: #ffafd2 !important;
-  --zen-accent-button-color: #63003e !important;
-  accent-color: #ffafd2 !important;
+  --zen-colors-secondary: #5e4027 !important;
+  --zen-colors-tertiary: #251e19 !important;
+  --zen-colors-border: #534439 !important;
+  --zen-colors-hover-bg: #302923 !important;
+  --zen-colors-input-bg: #211a15 !important;
+  --zen-accent-button-background: #ffb77d !important;
+  --zen-accent-button-color: #4d2600 !important;
+  accent-color: #ffb77d !important;
 }
 
 /* Onglet actif teinté rose */
 .tabbrowser-tab[selected] .tab-background {
-  background-color: color-mix(in srgb, #ffafd2 22%, transparent) !important;
+  background-color: color-mix(in srgb, #ffb77d 22%, transparent) !important;
 }
 
 /* Zone des pages : enlève le fond que Zen peint sous chaque onglet */
