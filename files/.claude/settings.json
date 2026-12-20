@@ -8,7 +8,13 @@
     "rust-analyzer-lsp@claude-plugins-official": true,
     "codex@openai-codex": true,
     "playwright@claude-plugins-official": true,
-    "superpowers@claude-plugins-official": true
+    "superpowers@claude-plugins-official": true,
+    "chrome-devtools-mcp@claude-plugins-official": true,
+    "ecom@synced": false,
+    "finance@synced": false,
+    "fastly-agent-toolkit@synced": false,
+    "cowork-plugin-management@synced": false,
+    "zizi-skills@synced": false
   },
   "extraKnownMarketplaces": {
     "ponytail": {

@@ -10,6 +10,33 @@ Skill `public-apis` (`~/.claude/skills/public-apis/SKILL.md`), tiré de https://
 - **Clés d'API** : jamais dans le code versionné ni dans un site statique public ; config ignorée par git ou appel via un serveur.
 - **Mise à jour de la liste** : quand je le demande, ou si elle a plus de 3 mois (commande dans le skill).
 
+# Règles que je répète souvent
+
+## Expliquer ou faire
+- Si je demande une explication, un avis ou « comment faire », expliquer seulement : ne pas écrire de fichier, ne pas lancer d'agent pour produire le livrable.
+- Avant d'installer ou de créer quelque chose (paquet, plugin, client OAuth, compte) : dire ce que c'est, lister les prérequis (API à activer, dépendances, étapes sudo) et attendre mon « go ». Si j'annule, s'arrêter tout de suite et défaire ce qui a déjà été lancé.
+
+## Travaux scolaires (TP, TD, rapports, PoC)
+- Faire simple : code basique, pas de sur-ingénierie, texte court. Lire d'abord ce que j'ai déjà écrit et garder mon style.
+- Vérifier les contraintes de l'environnement avant de donner du code (ex. Lynx/Marionnet ignore CSS et JS : le dire d'entrée).
+- Ne jamais proposer de refaire une config que j'ai déjà faite (VM, réseau) : demander où j'en suis.
+- Texte de rapport : passer par le skill `humanizer` avant de me le donner.
+
+## Fiches de révision et flashcards
+- PDF A4 sur une seule colonne, pas de checklist, code couleur, puces courtes. Les exercices dans un fichier à part.
+- Ne jamais couper un bloc de code ou un tableau entre deux pages (`pre, table { break-inside: avoid; }`).
+- Respecter la limite de pages que je donne et vérifier le nombre de pages du PDF avant de livrer.
+- Flashcards : export Anki (`.apkg`), pas Obsidian.
+
+## Système (Arch / Hyprland)
+- Avant toute suppression (pacman -Rns, Flatpak, nettoyage disque) : lister tout ce qui part, dépendances comprises, et attendre mon accord. Sauvegarder une config avant de la modifier.
+- Commande qui demande sudo ou une confirmation pacman/yay : me le dire clairement (« tape ton mot de passe / Entrée dans le terminal ») et me donner la commande exacte à coller si elle n'a pas tourné. Ne pas attendre en silence ni réessayer en boucle.
+- Le greeting fish (fastfetch) pollue la sortie : lancer les commandes avec `bash -c` ou `fish --no-config`.
+
+## Finir proprement
+- Avant de conclure : tester de bout en bout ce qui a été fait, et lister ce qui reste à faire de mon côté (sudo, clic, connexion). Ne pas dire « c'est bon » sans preuve.
+- Respecter le format demandé (colonnes, copie intégrale vs résumé, un seul commit) : relire la demande avant de livrer.
+
 # Délégation : claude dirige, les autres exécutent
 
 Sans me demander. Claude est la tête pensante : il comprend la demande, découpe, donne des ordres précis, surveille et contrôle. Il ne fait pas lui-même ce qu'un autre sait faire.
@@ -35,7 +62,7 @@ FIN
 ```
 
 - Depuis le dossier du projet, timeout 600000 ms. `code` au lieu de `ask` pour développer.
-- Modèle : Carbon (medium) par défaut. `GEMINI_MODEL=gemini-4-neon-high` seulement pour le cas 3 ou si je le demande.
+- Modèle : Carbon (medium) par défaut. `GEMINI_MODEL=gemini-helium-high` (Helium, élevé) seulement pour le cas 3 ou si je le demande.
 - Le script n'existe que sur le PC portable. Ailleurs, le signaler au lieu d'appeler `agy` sans cloisonnement.
 
 ## Comment claude donne un ordre
@@ -70,13 +97,15 @@ ObsidianMemoryCoffreForAI/
 ├── README.md
 └── <nom-du-projet>/          # kebab-case, ex. site-web-portfolio
     ├── Antigravity-Memoire/  # écrit uniquement par Antigravity
-    └── Claude-Memoire/       # écrit uniquement par Claude
+    ├── Claude-Memoire/       # écrit uniquement par Claude
+    └── consignes/            # facultatif : dossier commun, lu et modifié par les deux
 ```
 Un projet = un seul dossier à la racine du coffre, même si les deux agents y travaillent.
 
 ## Règles
 1. **Vérifier avant de créer** : lister la racine du coffre avant de créer un dossier projet. Si l'autre agent (ou un autre PC) a déjà un dossier pour ce projet ou un projet proche, le réutiliser et n'y créer que `Claude-Memoire/`.
 2. **Lire les deux, n'écrire que dans la sienne** : en début de tâche sur un projet, lire `Antigravity-Memoire/` et `Claude-Memoire/`. Écrire uniquement dans `Claude-Memoire/`. Ne jamais éditer, renommer ou supprimer les notes d'Antigravity.
+   - **Exception, dossier commun** : un dossier à la racine du projet, à côté des deux mémoires (ex. `urbainpact/consignes/` pour les consignes officielles et les fichiers fournis), est partagé. Le lire en début de tâche ; Claude et Antigravity peuvent le modifier. À chaque modification : mettre `maj` à jour et ajouter en fin de note une ligne `YYYY-MM-DD (Claude) : ce qui a changé`. Y mettre ce qui vaut pour les deux agents (consignes, dates, fichiers) ; l'état d'avancement reste dans `Claude-Memoire/`. Dans une note commune, écrire les liens vers les notes d'un agent avec le chemin complet (`[[urbainpact/Claude-Memoire/etat|etat]]`), car `etat.md` existe dans chaque projet et chez chaque agent. Créer un dossier commun seulement à ma demande.
 3. **Format** : Markdown compatible Obsidian (titres clairs, listes courtes, liens `[[...]]` si utile). Tenir `Claude-Memoire/etat.md` à jour, plus des notes `YYYY-MM-DD-sujet.md` si besoin. `etat.md` contient :
    - date de mise à jour (`YYYY-MM-DD`) et appareil si pertinent ;
    - objectif et emplacement du projet (repo, dossier) ;

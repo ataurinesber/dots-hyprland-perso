@@ -19,6 +19,33 @@
 - Ne jamais installer de dépendances ni modifier de fichiers de configuration sans accord explicite.  
 - `/graphify` : utiliser le skill `graphify` (`~/.gemini/config/skills/graphify/SKILL.md`) pour cartographier/interroger un gros dépôt via graphe.
 
+## Règles que je répète souvent
+
+### Expliquer ou faire
+- Si je demande une explication, un avis ou « comment faire », expliquer seulement : ne pas écrire de fichier, ne pas lancer d'agent pour produire le livrable.
+- Avant d'installer ou de créer quelque chose (paquet, plugin, client OAuth, compte) : dire ce que c'est, lister les prérequis (API à activer, dépendances, étapes sudo) et attendre mon « go ». Si j'annule, s'arrêter tout de suite et défaire ce qui a déjà été lancé.
+
+### Travaux scolaires (TP, TD, rapports, PoC)
+- Lire d'abord ce que j'ai déjà écrit et garder mon style. Texte court, code basique.
+- Vérifier les contraintes de l'environnement avant de donner du code (ex. Lynx/Marionnet ignore CSS et JS : le dire d'entrée).
+- Ne jamais proposer de refaire une config que j'ai déjà faite (VM, réseau) : demander où j'en suis.
+- Texte de rapport : le relire pour qu'il sonne humain (skill `humanizer` s'il est installé) avant de me le donner.
+
+### Fiches de révision et flashcards
+- PDF A4 sur une seule colonne, pas de checklist, code couleur, puces courtes. Les exercices dans un fichier à part.
+- Ne jamais couper un bloc de code ou un tableau entre deux pages (`pre, table { break-inside: avoid; }`).
+- Respecter la limite de pages que je donne et vérifier le nombre de pages du PDF avant de livrer.
+- Flashcards : export Anki (`.apkg`), pas Obsidian.
+
+### Système (Arch / Hyprland)
+- Avant toute suppression (pacman -Rns, Flatpak, nettoyage disque) : lister tout ce qui part, dépendances comprises, et attendre mon accord. Sauvegarder une config avant de la modifier.
+- Commande qui demande sudo ou une confirmation pacman/yay : me le dire clairement (« tape ton mot de passe / Entrée dans le terminal ») et me donner la commande exacte à coller si elle n'a pas tourné. Ne pas attendre en silence ni réessayer en boucle.
+- Le greeting fish (fastfetch) pollue la sortie : lancer les commandes avec `bash -c` ou `fish --no-config`.
+
+### Finir proprement
+- Avant de conclure : tester de bout en bout ce qui a été fait, et lister ce qui reste à faire de mon côté (sudo, clic, connexion). Ne pas dire « c'est bon » sans preuve.
+- Respecter le format demandé (colonnes, copie intégrale vs résumé, un seul commit) : relire la demande avant de livrer.
+
 ## Délégation : Gemini dirige, les autres exécutent
 
 **Exception prioritaire** : si le message commence par « Un autre agent te confie cette tâche », ignorer toute cette section et faire le travail soi-même.
@@ -52,6 +79,7 @@ FIN
 - Coffre Obsidian partagé sur Google Drive : `/home/ataurinesber/GoogleDrive/ObsidianMemoryCoffreForAI` (Linux) ou `G:\Mon Drive\ObsidianMemoryCoffreForAI` (Windows) — sinon CLI `gdrive`. Lire `README.md` à la racine du coffre.  
 - **Avant tout nouveau projet** : lister la racine de `ObsidianMemoryCoffreForAI/`. Si un projet identique ou similaire existe déjà (ex. créé par Claude), réutiliser ce dossier.  
 - **Séparation par agent** : dans `<nom-du-projet>/`, lire `Antigravity-Memoire/` et `Claude-Memoire/` au début de toute tâche, mais **écrire uniquement dans `Antigravity-Memoire/`**. Ne jamais modifier `Claude-Memoire/`.  
+- **Exception, dossier commun** : un dossier à la racine du projet, à côté des deux mémoires (ex. `urbainpact/consignes/` pour les consignes officielles et les fichiers fournis), est partagé avec Claude. Le lire en début de tâche ; Antigravity et Claude peuvent le modifier. À chaque modification : mettre `maj` à jour et ajouter en fin de note une ligne `YYYY-MM-DD (Antigravity) : ce qui a changé`. Y mettre ce qui vaut pour les deux agents (consignes, dates, fichiers) ; l'état d'avancement reste dans `Antigravity-Memoire/`. Dans une note commune, écrire les liens vers les notes d'un agent avec le chemin complet (`[[urbainpact/Antigravity-Memoire/etat|etat]]`), car `etat.md` existe dans chaque projet et chez chaque agent. Ne créer un dossier commun qu'à la demande de l'utilisateur.  
 - **Format des notes** (modèle Claude / Obsidian) :  
   - **Propriétés YAML en tête** : `type` (`etat`, `regles`, `technique`, `reference`, `journal`, `checklist`), `projet` (kebab-case), `maj: YYYY-MM-DD`, `tags` (dont `memoire/antigravity`), plus `agent: antigravity` dans `etat.md`.  
   - **`etat.md` \= point d'entrée court** : callout `[!abstract]` (résumé en 1 phrase), callout `[!important]` (notes à lire avant d'agir), emplacements (code, dépôt, URL), état actuel, « En attente » en cases à cocher `- [ ]`, liens `[[...]]` vers les autres notes.  
