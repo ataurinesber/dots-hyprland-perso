@@ -26,8 +26,9 @@ Images/Wallpaper
 .local/bin/nso-gc-after-gamescope.sh
 .local/share/applications/paroles.desktop
 # Configs des logiciels importants
-.var/app/com.visualstudio.code/config/Code/User/settings.json
-.var/app/com.visualstudio.code/config/Code/User/snippets
+.var/app/com.vscodium.codium/config/VSCodium/User/settings.json
+.var/app/com.vscodium.codium/config/VSCodium/User/snippets
+.config/illogical-impulse/herta-kurukuru.gif
 .config/discord/settings.json
 .config/Claude/claude_desktop_config.json
 .claude/CLAUDE.md

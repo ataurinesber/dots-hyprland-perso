@@ -1,4 +1,5 @@
 # Jamais copié dans le dépôt
+.git
 *.bak
 *.pyc
 __pycache__/

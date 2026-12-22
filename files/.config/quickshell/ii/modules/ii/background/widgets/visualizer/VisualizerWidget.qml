@@ -19,7 +19,7 @@ AbstractBackgroundWidget {
     property list<real> points: []
 
     Process {
-        running: MprisController.isPlaying
+        running: MprisController.isPlaying && root.visible
         command: ["cava", "-p", `${FileUtils.trimFileProtocol(Directories.scriptPath)}/cava/raw_output_config.txt`]
         onRunningChanged: if (!running) root.points = []
         stdout: SplitParser {
@@ -38,14 +38,15 @@ AbstractBackgroundWidget {
         readonly property real barWidth: (root.width - spacing * (count - 1)) / count
 
         Repeater {
-            model: root.points
+            model: root.points.length
             Rectangle {
-                required property real modelData
+                required property int index
+                readonly property real level: Math.min(1, (root.points[index] ?? 0) / 1000)
                 anchors.bottom: parent.bottom
                 width: bars.barWidth
-                height: Math.max(4, root.height * Math.min(1, modelData / 1000))
+                height: Math.max(4, root.height * level)
                 radius: Math.min(width / 2, 6)
-                color: ColorUtils.transparentize(Appearance.colors.colPrimaryContainer, 0.25 * (1 - Math.min(1, modelData / 1000)))
+                color: ColorUtils.transparentize(Appearance.colors.colPrimaryContainer, 0.25 * (1 - level))
                 border.width: 1
                 border.color: ColorUtils.transparentize(Appearance.colors.colPrimary, 0.3)
                 Behavior on height { NumberAnimation { duration: 60 } }

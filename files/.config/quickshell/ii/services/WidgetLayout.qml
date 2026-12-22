@@ -20,6 +20,7 @@ Singleton {
     readonly property var fixedKeys: ["visualizer"] // garde sa place (barres en bas de l'écran), mais sa zone est réservée
 
     property real clockHeight: 0 // hauteur de l'horloge, pour placer la météo dessous à l'écran de verrouillage
+    property bool pending: false
 
     function report(key, w, h) {
         if (!key) return; // widget pas encore initialisé
@@ -34,7 +35,9 @@ Singleton {
     }
 
     function arrange() {
-        if (!Config.ready || placeProc.running) return;
+        if (!Config.ready) return;
+        if (placeProc.running) { root.pending = true; return; }
+        root.pending = false;
         const ws = Config.options.background.widgets;
         const list = [];
         for (const key in root.sizes) {
@@ -50,24 +53,47 @@ Singleton {
             "--screen-width", String(screen.width), "--screen-height", String(screen.height),
             "--widgets", JSON.stringify(list),
             ...(Config.options.background.widgetsAutoScale ? ["--auto-scale"] : [])];
+        placeProc.resultText = "";
+        placeProc.streamFinished = false;
+        placeProc.processExited = false;
         placeProc.running = true;
     }
 
     Process {
         id: placeProc
+        property string resultText: ""
+        property bool streamFinished: false
+        property bool processExited: false
+        function finish() {
+            if (!streamFinished || !processExited) return;
+            if (root.pending) {
+                root.pending = false;
+                resultText = "";
+                Qt.callLater(root.arrange);
+                return;
+            }
+            if (resultText.trim().length === 0) return;
+            const positions = JSON.parse(resultText);
+            resultText = "";
+            const ws = Config.options.background.widgets;
+            for (const key in positions) {
+                // La taille d'abord : la position est calée sur la taille finale du widget
+                if (Config.options.background.widgetsAutoScale) ws[key].scale = positions[key][2];
+                ws[key].placementStrategy = "free";
+                ws[key].x = positions[key][0];
+                ws[key].y = positions[key][1];
+            }
+        }
         stdout: StdioCollector {
             onStreamFinished: {
-                if (text.trim().length === 0) return;
-                const positions = JSON.parse(text);
-                const ws = Config.options.background.widgets;
-                for (const key in positions) {
-                    // La taille d'abord : la position est calée sur la taille finale du widget
-                    if (Config.options.background.widgetsAutoScale) ws[key].scale = positions[key][2];
-                    ws[key].placementStrategy = "free";
-                    ws[key].x = positions[key][0];
-                    ws[key].y = positions[key][1];
-                }
+                placeProc.resultText = text;
+                placeProc.streamFinished = true;
+                placeProc.finish();
             }
+        }
+        onExited: {
+            placeProc.processExited = true;
+            placeProc.finish();
         }
         stderr: StdioCollector {
             onStreamFinished: if (text.trim().length > 0) console.warn("[WidgetLayout] " + text.trim())

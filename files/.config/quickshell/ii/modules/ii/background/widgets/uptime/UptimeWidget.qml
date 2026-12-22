@@ -32,7 +32,14 @@ AbstractBackgroundWidget {
         return h > 0 ? `${h} h ${m} min` : `${m} min`;
     }
 
-    FileView { id: uptimeFile; path: "/proc/uptime" }
+    FileView {
+        id: uptimeFile
+        path: "/proc/uptime"
+        onLoaded: {
+            root.uptimeSec = Number(uptimeFile.text().split(" ")[0] ?? 0);
+            root.now = new Date();
+        }
+    }
     FileView {
         id: hostFile
         path: "/etc/hostname"
@@ -40,13 +47,11 @@ AbstractBackgroundWidget {
     }
     Timer {
         interval: 30000
-        running: true
+        running: root.visible
         repeat: true
         triggeredOnStart: true
         onTriggered: {
             uptimeFile.reload();
-            root.uptimeSec = Number(uptimeFile.text().split(" ")[0] ?? 0);
-            root.now = new Date();
         }
     }
 

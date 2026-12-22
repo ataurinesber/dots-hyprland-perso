@@ -17,6 +17,7 @@ AbstractBackgroundWidget {
 
     property real lastRx: -1
     property real lastTx: -1
+    property real lastTime: 0
     property real down: 0 // octets/s
     property real up: 0
     property var history: []
@@ -29,29 +30,39 @@ AbstractBackgroundWidget {
         return `${Math.round(bps)} o/s`;
     }
 
-    FileView { id: netFile; path: "/proc/net/dev" }
-    Timer {
-        interval: root.interval
-        running: true
-        repeat: true
-        triggeredOnStart: true
-        onTriggered: {
-            netFile.reload();
+    FileView {
+        id: netFile
+        path: "/proc/net/dev"
+        onLoaded: {
             let rx = 0, tx = 0;
+            const virtualInterface = /^(lo|tailscale.*|tun.*|tap.*|wg.*|proton.*|pvpn.*|docker.*|br-.*|veth.*|virbr.*|vnet.*)$/;
             for (const line of netFile.text().split("\n").slice(2)) {
                 const [name, rest] = line.split(":");
-                if (!rest || name.trim() === "lo") continue;
+                if (!rest || virtualInterface.test(name.trim())) continue;
                 const f = rest.trim().split(/\s+/).map(Number);
                 rx += f[0]; tx += f[8];
             }
+            const now = Date.now();
+            if (root.lastRx >= 0 && now - root.lastTime < 500) return;
             if (root.lastRx >= 0) {
-                root.down = Math.max(0, (rx - root.lastRx) * 1000 / root.interval);
-                root.up = Math.max(0, (tx - root.lastTx) * 1000 / root.interval);
+                root.down = Math.max(0, (rx - root.lastRx) * 1000 / (now - root.lastTime));
+                root.up = Math.max(0, (tx - root.lastTx) * 1000 / (now - root.lastTime));
                 root.history = [...root.history, root.down].slice(-30);
             }
             root.lastRx = rx;
             root.lastTx = tx;
+            root.lastTime = now;
         }
+    }
+    Timer {
+        interval: root.interval
+        running: root.visible
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: {
+            netFile.reload();
+        }
+        onRunningChanged: if (!running) root.lastRx = -1
     }
 
     StyledDropShadow { target: card; visible: card.wantsShadow }

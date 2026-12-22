@@ -32,7 +32,7 @@ AbstractBackgroundWidget {
     }
     Timer {
         interval: 5000
-        running: true
+        running: root.visible
         repeat: true
         triggeredOnStart: true
         onTriggered: sensorsProc.running = true

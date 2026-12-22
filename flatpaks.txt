@@ -1,2 +1,2 @@
 # Applis Flatpak installées par install.sh (seulement si elles manquent)
-com.visualstudio.code
+com.vscodium.codium

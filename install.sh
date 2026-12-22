@@ -41,6 +41,7 @@ while IFS= read -r p; do
     [[ -z "$p" || "$p" == \#* ]] && continue
     src="files/$p"; dst="$HOME/$p"
     [ -e "$src" ] || continue
+    if [ -L "$dst" ]; then echo "lien, laissé tel quel : $p"; continue; fi
     if [ -e "$dst" ]; then mkdir -p "$backup/$(dirname "$p")"; cp -a "$dst" "$backup/$p"; fi
     mkdir -p "$(dirname "$dst")"
     if [ -d "$src" ]; then rsync -a "$src/" "$dst/"; else cp -p "$src" "$dst"; fi
@@ -48,14 +49,16 @@ done < paths.txt
 chmod +x "$HOME/.local/bin/paroles" 2>/dev/null || true
 # Si ton nom d'utilisateur a changé, on corrige les chemins écrits en dur dans les configs
 if [ "$HOME" != "$OLD_HOME" ]; then
-    grep -rlF "$OLD_HOME" "$HOME/.config/illogical-impulse" "$HOME/.config/matugen" "$HOME/.config/hypr" 2>/dev/null \
-        | xargs -r sed -i "s#$OLD_HOME#$HOME#g"
+    while IFS= read -r p; do
+        [[ -z "$p" || "$p" == \#* || -L "$HOME/$p" || ! -e "$HOME/$p" ]] && continue
+        { grep -rIlF "$OLD_HOME" "$HOME/$p" 2>/dev/null || true; } | xargs -r -d '\n' sed -i "s#$OLD_HOME#$HOME#g"
+    done < paths.txt
 fi
 echo "Ancienne config sauvegardée dans : $backup"
-if [ -s packages/vscode-extensions.txt ] && flatpak info com.visualstudio.code >/dev/null 2>&1; then
-    echo "Extensions VS Code…"
+if [ -s packages/vscode-extensions.txt ] && flatpak info com.vscodium.codium >/dev/null 2>&1; then
+    echo "Extensions VSCodium…"
     while IFS= read -r ext; do
-        flatpak run --command=code com.visualstudio.code --install-extension "$ext" >/dev/null 2>&1 || echo "extension non installée : $ext"
+        flatpak run com.vscodium.codium --install-extension "$ext" >/dev/null 2>&1 || echo "extension non installée : $ext"
     done < packages/vscode-extensions.txt
 fi
 

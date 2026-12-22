@@ -3,4 +3,5 @@ Description=Clean cache
 
 [Service]
 Type=oneshot
-ExecStart=/bin/sh -c 'rm -rf %h/.cache/*'
+# Sauf rclone : son cache contient les fichiers pas encore envoyés sur Google Drive
+ExecStart=/usr/bin/find %h/.cache -mindepth 1 -maxdepth 1 ! -name '.*' ! -name rclone -exec rm -rf {} +

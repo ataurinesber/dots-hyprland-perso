@@ -24,32 +24,50 @@ hl.bind("SUPER + ALT + P", hl.dsp.window.pin(), { description = "Window: Pin" })
 
 local displayModes = { "Étendre", "Dupliquer", "Écran externe seul", "Écran du portable seul" }
 local displayMode = 0
-local function switchDisplayMode()
+local function displayMonitors()
     local internal, externals = nil, {}
     for _, m in ipairs(hl.get_monitors({ all = true })) do
-        if m.name:match("^eDP") or m.name:match("^LVDS") then internal = m.name else table.insert(externals, m.name) end
+        if not m.name:match("^FALLBACK") and not m.name:match("^HEADLESS") then
+            if m.name:match("^eDP") or m.name:match("^LVDS") then internal = m.name else table.insert(externals, m.name) end
+        end
     end
+    return internal, externals
+end
+local function switchDisplayMode()
+    local internal, externals = displayMonitors()
     if not internal or #externals == 0 then
+        if internal and displayMode == 3 then -- externe débranché : on rallume le portable
+            hl.monitor({ output = internal, disabled = false, mode = "preferred", position = "auto", scale = 1 })
+            displayMode = 0
+        end
         hl.notification.create({ text = "Aucun écran externe branché", timeout = 2500 })
         return
     end
     displayMode = displayMode % #displayModes + 1
     local ext = externals[1]
     if displayMode == 1 then
-        hl.monitor({ output = internal, mode = "preferred", position = "auto", scale = 1 })
-        hl.monitor({ output = ext, mode = "preferred", position = "auto-right", scale = 1 })
+        hl.monitor({ output = internal, disabled = false, mode = "preferred", position = "auto", scale = 1 })
+        hl.monitor({ output = ext, disabled = false, mode = "preferred", position = "auto-right", scale = 1 })
     elseif displayMode == 2 then
-        hl.monitor({ output = internal, mode = "preferred", position = "auto", scale = 1 })
-        hl.monitor({ output = ext, mode = "preferred", position = "auto", scale = 1, mirror = internal })
+        hl.monitor({ output = internal, disabled = false, mode = "preferred", position = "auto", scale = 1 })
+        hl.monitor({ output = ext, disabled = false, mode = "preferred", position = "auto", scale = 1, mirror = internal })
     elseif displayMode == 3 then -- rappuyer sur F8 rallume l'écran du portable
-        hl.monitor({ output = ext, mode = "preferred", position = "auto", scale = 1 })
+        hl.monitor({ output = ext, disabled = false, mode = "preferred", position = "auto", scale = 1 })
         hl.monitor({ output = internal, disabled = true })
     else
-        hl.monitor({ output = internal, mode = "preferred", position = "auto", scale = 1 })
+        hl.monitor({ output = internal, disabled = false, mode = "preferred", position = "auto", scale = 1 })
         hl.monitor({ output = ext, disabled = true })
     end
     hl.notification.create({ text = "Affichage : " .. displayModes[displayMode], timeout = 2500 })
 end
+hl.on("monitor.removed", function()
+    if displayMode ~= 3 then return end
+    local internal, externals = displayMonitors()
+    if internal and #externals == 0 then
+        hl.monitor({ output = internal, disabled = false, mode = "preferred", position = "auto", scale = 1 })
+        displayMode = 0
+    end
+end)
 hl.bind("SUPER + P", switchDisplayMode, { description = "Écran: changer le mode d'affichage (touche F8)" })
 
 -- F10 (impr écran) envoie Print : outil de capture (choisir une zone), au lieu d'une copie silencieuse.
