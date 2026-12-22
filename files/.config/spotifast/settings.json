@@ -71,19 +71,19 @@
   "playlist_open": false,
   "playlist_height": 174,
   "eq_open": false,
-  "eq_on": false,
+  "eq_on": true,
   "eq_preamp_db": 0.0,
   "eq_bands_db": [
+    8.0,
+    5.6,
     0.0,
+    -5.6,
+    -4.8,
     0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
+    8.0,
+    9.6,
+    9.6,
+    8.8
   ],
   "eq_user_presets": [],
   "balance": 0.0,
@@ -94,12 +94,12 @@
   "milkdrop_open": false,
   "milkdrop_seconds": 10,
   "milkdrop_fps": 60,
-  "milkdrop_screen_hz": 0,
+  "milkdrop_screen_hz": 60,
   "milkdrop_scale": 1,
   "milkdrop_fullscreen": false,
   "milkdrop_panel_height": 232,
   "milkdrop_size": [
-    640.0,
-    480.0
+    1908.0,
+    958.0
   ]
 }

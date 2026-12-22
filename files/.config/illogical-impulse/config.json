@@ -169,7 +169,7 @@
                 "enable": true,
                 "placementStrategy": "free",
                 "scale": 1,
-                "x": 849,
+                "x": 883,
                 "y": 60
             },
             "sysinfo": {
@@ -178,7 +178,7 @@
                 "enable": true,
                 "placementStrategy": "free",
                 "scale": 1,
-                "x": 505,
+                "x": 539,
                 "y": 60
             },
             "tasks": {
