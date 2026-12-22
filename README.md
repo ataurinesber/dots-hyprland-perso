@@ -13,9 +13,9 @@ cd ~/dots-hyprland-perso && ./install.sh
 
 Le script :
 1. installe end-4 à la même version que celle sauvegardée (`end4-commit.txt`) ;
-2. installe **seulement les logiciels importants qui manquent** : Zen, Mailspring, Discord, kitty, Claude, JetBrains Toolbox, VS Code (Flatpak) et ce dont la config a besoin. Liste : `packages.txt` et `flatpaks.txt` (une ligne par logiciel) ;
+2. installe **seulement les logiciels importants qui manquent** : Zen, Mailspring, Discord, kitty, Claude, JetBrains Toolbox, VSCodium (Flatpak), Spotifast et ce dont la config a besoin. Liste : `packages.txt` et `flatpaks.txt` (une ligne par logiciel) ;
 3. remet toute la config par-dessus (l'ancienne est sauvegardée avant) : barre, menu d'accueil, menu d'extinction, widgets et leur placement auto, compteur FPS, raccourcis, transparences, thèmes, scripts perso ;
-4. réinstalle les extensions VS Code, configure Zen, SDDM, Spotify (Spicetify) et réactive tes services utilisateur.
+4. réinstalle les extensions VSCodium, configure Zen, SDDM, Spotify (Spicetify) et réactive tes services utilisateur.
 
 À refaire à la main : te reconnecter dans Mailspring, Discord, Claude et JetBrains Toolbox (les identifiants ne sont jamais sauvegardés).
 
@@ -33,8 +33,11 @@ Le script :
 | Fonds d'écran | `files/Images/Wallpaper` |
 | Scripts perso (manettes, Bluetooth…) | `files/.local/bin` |
 | Services utilisateur (manettes, rclone, nettoyage) | `files/.config/systemd/user` |
-| VS Code : réglages, snippets, extensions | `files/.var/app/com.visualstudio.code/…`, `packages/vscode-extensions.txt` |
+| VSCodium : réglages, snippets, extensions | `files/.var/app/com.vscodium.codium/…`, `packages/vscode-extensions.txt` |
 | Discord, Claude, Antigravity (réglages et skills locaux, sans identifiants ni `mcp_config.json`) | `files/.config/discord`, `files/.config/Claude`, `files/.claude`, `files/.gemini` |
+| Agents et scripts Claude | `files/.claude/agents`, `files/.claude/bin` |
+| Applis par défaut, btop, thème KDE/GTK | `files/.config` |
+| Spotifast, panneau Pinterest, DNS de SongMirror | `files/.config/spotifast`, `files/.config/illogical-impulse`, `files/songmirror` |
 | Zen Browser (transparence, couleurs) | `zen/` |
 | Écran de connexion SDDM en Wayland | `system/` |
 

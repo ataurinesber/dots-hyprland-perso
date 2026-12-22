@@ -39,3 +39,20 @@ Images/Wallpaper
 .gemini/config/plugins/community-skills
 .gemini/config/plugins/migrated-settings
 .config/spotify-launcher.conf
+# Agents et scripts Claude
+.claude/agents
+.claude/bin
+# Applis par défaut, terminal système, thème KDE/GTK
+.config/mimeapps.list
+.config/btop/btop.conf
+.config/kdeglobals
+.config/kdedefaults
+.config/dolphinrc
+.config/konsolerc
+.config/gtk-3.0
+.config/gtk-4.0
+# Spotifast, panneau Pinterest, DNS de SongMirror
+.config/spotifast/settings.json
+.config/spotifast/themes
+.config/illogical-impulse/pinterest.json
+songmirror/docker-compose.override.yml

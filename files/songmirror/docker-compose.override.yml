@@ -1,0 +1,9 @@
+# Ajout local : DNS publics pour le conteneur.
+# Tailscale remplace le DNS du PC par 100.100.100.100 (MagicDNS), injoignable depuis les conteneurs Docker :
+# sans ça, SongMirror ne trouve plus Google/Spotify (« Temporary failure in name resolution »).
+services:
+  web:
+    dns:
+      - 1.1.1.1
+      - 9.9.9.9
+      - 8.8.8.8

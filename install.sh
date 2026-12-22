@@ -41,6 +41,8 @@ while IFS= read -r p; do
     [[ -z "$p" || "$p" == \#* ]] && continue
     src="files/$p"; dst="$HOME/$p"
     [ -e "$src" ] || continue
+    # Créer ~/songmirror ici empêcherait de cloner SongMirror ensuite
+    if [[ "$p" == songmirror/* && ! -d "$HOME/songmirror" ]]; then echo "SongMirror absent, réglage DNS laissé dans files/$p"; continue; fi
     if [ -L "$dst" ]; then echo "lien, laissé tel quel : $p"; continue; fi
     if [ -e "$dst" ]; then mkdir -p "$backup/$(dirname "$p")"; cp -a "$dst" "$backup/$p"; fi
     mkdir -p "$(dirname "$dst")"

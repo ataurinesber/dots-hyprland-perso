@@ -12,6 +12,7 @@ jetbrains-toolbox
 cava
 playerctl
 spotify-launcher
+spotifast-bin
 spicetify-cli
 uv
 fastfetch

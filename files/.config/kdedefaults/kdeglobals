@@ -1,0 +1,8 @@
+[General]
+ColorScheme=SweetAmbarBlue
+
+[Icons]
+Theme=Fluent-dark
+
+[KDE]
+widgetStyle=Union

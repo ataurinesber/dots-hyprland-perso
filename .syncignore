@@ -10,3 +10,7 @@ fish_variables
 *.lock
 mcp_config.json
 auth.json
+plugin-secrets.json
+credential-user-scope
+*.tmp
+bookmarks
