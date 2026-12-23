@@ -73,7 +73,7 @@
       "dframe-group-scopes": {},
       "dframe-local-slice": {
         "pinnedOrder": [
-          "code:local_4076efc6-a880-482c-af5a-5532fd27e47e",
+          "code:local_4076b77f-78ad-409e-844b-d580efbd4fba",
           "code:local_1d700190-ee49-4d83-a8df-f57b0284384f",
           "code:local_8ff1251e-d33f-4139-8d0e-042b67f7f68f",
           "code:local_206510ac-b5fb-4a98-a2c5-b4f9b4549049",
@@ -155,7 +155,7 @@
           "rowSplit": 0.5,
           "draftNonce": 0,
           "lastPrimaryCodeSession": {
-            "id": "local_3f346209-0a75-42b8-b2c3-01945776fa31",
+            "id": "local_4076b77f-78ad-409e-844b-d580efbd4fba",
             "type": "local"
           }
         },
