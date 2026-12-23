@@ -1,5 +1,4 @@
 spicetify-reapply.path
-nso-gc.service
 openrazer-daemon.service
 rclone-gdrive.service
 syncthing.service
@@ -12,4 +11,3 @@ pipewire-pulse.socket
 pipewire.socket
 clean-cache.timer
 dots-sync.timer
-nso-gc-watchdog.timer

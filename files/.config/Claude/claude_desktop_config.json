@@ -155,7 +155,7 @@
           "rowSplit": 0.5,
           "draftNonce": 0,
           "lastPrimaryCodeSession": {
-            "id": "local_3f346209-0a75-42b8-b2c3-01945776fa31",
+            "id": "local_4076b77f-78ad-409e-844b-d580efbd4fba",
             "type": "local"
           }
         },
@@ -167,18 +167,7 @@
       "epitaxy-transcript-links-chooser-seen": true,
       "epitaxy.lateViewDefault": false,
       "epitaxy-auto-mode-denial-count.fadecb6a-1305-409f-ab69-f0063a20fbd8": 8,
-      "autoResumeRateLimit.fadecb6a-1305-409f-ab69-f0063a20fbd8": {
-        "local_3f346209-0a75-42b8-b2c3-01945776fa31": {
-          "resetsAt": 1798058400,
-          "attempt": 0,
-          "optedIn": true
-        },
-        "local_54fa8658-d73a-429c-83b6-aeb63e4f30ec": {
-          "resetsAt": 1798058400,
-          "attempt": 0,
-          "optedIn": true
-        }
-      },
+      "autoResumeRateLimit.fadecb6a-1305-409f-ab69-f0063a20fbd8": {},
       "epitaxy-serene-whistle-decided": {
         "local_09950bc5-9dcd-455a-b1f8-57a25a6108bb": {
           "base": "claude-sonnet-5-5",
@@ -237,7 +226,17 @@
       "epitaxy-auto-setup-band-seen.fadecb6a-1305-409f-ab69-f0063a20fbd8": true,
       "epitaxy-auto-reinvite-first-block-seen.fadecb6a-1305-409f-ab69-f0063a20fbd8": true,
       "ultrathinkAvailable.claude-opus-5-6.fadecb6a-1305-409f-ab69-f0063a20fbd8": true,
-      "lastFastModel": false
+      "lastFastModel": false,
+      "epitaxy-split-suggestion": {
+        "state": {
+          "shownCount": 1,
+          "accepted": false,
+          "dismissCount": 0,
+          "lastDismissedAt": 0
+        },
+        "version": 0
+      },
+      "autoResumeRateLimitOptIn.fadecb6a-1305-409f-ab69-f0063a20fbd8": true
     }
   }
 }
