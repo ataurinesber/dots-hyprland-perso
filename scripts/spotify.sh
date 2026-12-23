@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Spotify perso : Spotify officiel + Spicetify (thème « Matugen » aux couleurs du fond d'écran, anti-pub)
 # + paroles dans le terminal (commande « paroles »). Utilisé par install.sh, et relançable à tout moment :
-#   ~/dots-hyprland-perso/scripts/spotify.sh
+#   ~/Projet/dots-hyprland-perso/scripts/spotify.sh
 # À relancer aussi si une mise à jour de Spotify fait disparaître le thème.
 set -euo pipefail
 

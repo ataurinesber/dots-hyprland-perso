@@ -55,4 +55,4 @@ Images/Wallpaper
 .config/spotifast/settings.json
 .config/spotifast/themes
 .config/illogical-impulse/pinterest.json
-songmirror/docker-compose.override.yml
+Projet/songmirror/docker-compose.override.yml

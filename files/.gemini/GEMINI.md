@@ -46,6 +46,11 @@
 - Avant de conclure : tester de bout en bout ce qui a été fait, et lister ce qui reste à faire de mon côté (sudo, clic, connexion). Ne pas dire « c'est bon » sans preuve.
 - Respecter le format demandé (colonnes, copie intégrale vs résumé, un seul commit) : relire la demande avant de livrer.
 
+### Tests UI, émulateur & captures d'écran visibles
+- **Captures obligatoires pendant l'exécution** : dès qu'une tâche touche une interface (Android, web, desktop, PDF), prendre des captures d'écran réelles de ce qui se passe **pendant** l'exécution (étapes clés, avant/après, erreurs/états critiques) et **me les montrer visuellement** au fil de l'avancement : copier les PNG dans le dossier d'artefacts (`<appDataDir>/brain/<conversation-id>/`) et les intégrer dans un artifact Markdown (`![légende](/chemin/absolu)` ou carrousel) avec liens cliquables `file://` dans le chat. Ne jamais garder les captures pour soi sans me les afficher.
+- **Appli Android** : tester de bout en bout sur l'émulateur Android installé (`igauto`, `~/Android/Sdk/emulator/emulator`), y compris la mise à jour par-dessus la version précédente si la BDD ou les réglages changent. Captures via `adb -s emulator-5554 emu screenrecord screenshot <out.png>` (ne pas compiler pendant que l'émulateur tourne ; l'arrêter proprement à la fin).
+- **Revue UX utilisateur (3 allers-retours max)** : pour une interface à soigner ou reproduire, demander à `codex ask` de se placer en utilisateur exigeant pour relever les vrais points peu ergonomiques ou écarts visuels, corriger ce qui est réel et itérer en 3 tours grand maximum.
+
 ## Délégation : Gemini dirige, les autres exécutent
 
 **Exception prioritaire** : si le message commence par « Un autre agent te confie cette tâche », ignorer toute cette section et faire le travail soi-même.

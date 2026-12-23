@@ -7,8 +7,8 @@ Ma config Hyprland complète, réinstallable en un script sur un Arch Linux neuf
 ```bash
 sudo pacman -S --needed git github-cli
 gh auth login
-gh repo clone dots-hyprland-perso ~/dots-hyprland-perso
-cd ~/dots-hyprland-perso && ./install.sh
+gh repo clone dots-hyprland-perso ~/Projet/dots-hyprland-perso
+cd ~/Projet/dots-hyprland-perso && ./install.sh
 ```
 
 Le script :
@@ -37,7 +37,7 @@ Le script :
 | Discord, Claude, Antigravity (réglages et skills locaux, sans identifiants ni `mcp_config.json`) | `files/.config/discord`, `files/.config/Claude`, `files/.claude`, `files/.gemini` |
 | Agents et scripts Claude | `files/.claude/agents`, `files/.claude/bin` |
 | Applis par défaut, btop, thème KDE/GTK | `files/.config` |
-| Spotifast, panneau Pinterest, DNS de SongMirror | `files/.config/spotifast`, `files/.config/illogical-impulse`, `files/songmirror` |
+| Spotifast, panneau Pinterest, DNS de SongMirror | `files/.config/spotifast`, `files/.config/illogical-impulse`, `files/Projet/songmirror` |
 | Zen Browser (transparence, couleurs) | `zen/` |
 | Écran de connexion SDDM en Wayland | `system/` |
 
@@ -51,8 +51,8 @@ Ajouter un fichier ou un dossier à sauvegarder : une ligne dans `paths.txt`.
 
 Un timer systemd (`dots-sync.timer`) lance `sync.sh` toutes les 6 h : il recopie la config actuelle dans le dépôt, puis commit et envoie sur GitHub s'il y a du nouveau.
 
-- Lancer une synchro tout de suite : `~/dots-hyprland-perso/sync.sh`
-- Vérifier sans rien envoyer : `~/dots-hyprland-perso/sync.sh --sans-envoi`
+- Lancer une synchro tout de suite : `~/Projet/dots-hyprland-perso/sync.sh`
+- Vérifier sans rien envoyer : `~/Projet/dots-hyprland-perso/sync.sh --sans-envoi`
 - État du timer : `systemctl --user list-timers dots-sync.timer`
 
 **Garde-fou secrets** : avant chaque envoi, `sync.sh` cherche des clés d'API, jetons ou clés privées (motifs dans `secret-patterns.txt`). S'il en trouve, il n'envoie rien et affiche une notification. Les clés d'IA d'end-4 restent dans le trousseau du système, et `fish_variables` (qui contient des variables secrètes) n'est jamais copié.

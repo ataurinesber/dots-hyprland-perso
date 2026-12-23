@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Réinstalle le Hyprland perso (end-4 + toutes les modifs) sur un Arch Linux neuf, en un script.
-#   git clone git@github.com:<toi>/dots-hyprland-perso.git ~/dots-hyprland-perso
-#   cd ~/dots-hyprland-perso && ./install.sh
+#   git clone git@github.com:<toi>/dots-hyprland-perso.git ~/Projet/dots-hyprland-perso
+#   cd ~/Projet/dots-hyprland-perso && ./install.sh
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$REPO"
@@ -41,8 +41,8 @@ while IFS= read -r p; do
     [[ -z "$p" || "$p" == \#* ]] && continue
     src="files/$p"; dst="$HOME/$p"
     [ -e "$src" ] || continue
-    # Créer ~/songmirror ici empêcherait de cloner SongMirror ensuite
-    if [[ "$p" == songmirror/* && ! -d "$HOME/songmirror" ]]; then echo "SongMirror absent, réglage DNS laissé dans files/$p"; continue; fi
+    # Créer ~/Projet/songmirror ici empêcherait de cloner SongMirror ensuite
+    if [[ "$p" == Projet/songmirror/* && ! -d "$HOME/Projet/songmirror" ]]; then echo "SongMirror absent, réglage DNS laissé dans files/$p"; continue; fi
     if [ -L "$dst" ]; then echo "lien, laissé tel quel : $p"; continue; fi
     if [ -e "$dst" ]; then mkdir -p "$backup/$(dirname "$p")"; cp -a "$dst" "$backup/$p"; fi
     mkdir -p "$(dirname "$dst")"
@@ -90,7 +90,7 @@ step "7/9 Spotify (thème Matugen + anti-pub) et paroles dans le terminal"
 if ask "Configurer Spotify maintenant ?"; then
     "$REPO/scripts/spotify.sh"
 else
-    echo "Plus tard : ~/dots-hyprland-perso/scripts/spotify.sh"
+    echo "Plus tard : ~/Projet/dots-hyprland-perso/scripts/spotify.sh"
 fi
 
 step "8/9 Services utilisateur (manettes, rclone, nettoyage…)"
