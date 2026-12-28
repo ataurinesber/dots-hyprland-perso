@@ -93,6 +93,20 @@ FIN
   - **Mise à jour** : écrire dès qu'une décision, règle, piège ou étape change ; mettre `maj` à jour ; corriger/supprimer plutôt qu'empiler ; vérifier que chaque `[[lien]]` pointe vers un fichier existant de `Antigravity-Memoire/`.  
 - Aucun secret, token ou mot de passe dans le coffre.
 
+## IA locale sur le PC fixe (Ollama / Vulkan)
+
+Avant d'y recourir, vérifier que l'API locale répond (`http://127.0.0.1:11434/api/tags` ou `ollama list`). Si absente ou éteinte (ex. PC portable), ignorer et continuer normalement.
+
+- **Matériel (PC fixe Windows)** : RX 6650 XT (8 Go VRAM, backend **Vulkan**, 100 % GPU), 16 Go RAM (`OLLAMA_FLASH_ATTENTION=1`, `OLLAMA_KV_CACHE_TYPE=q8_0`, `OLLAMA_CONTEXT_LENGTH=16384`, `OLLAMA_KEEP_ALIVE=30m`).
+- **Modèles & usages précis** (pour économiser le quota cloud ou garder les données en local) :
+  - `qwen3-code` (`qwen3:8b`, `/no_think`, ~40 tok/s, 6,3 Go VRAM à 16k ctx) : snippets isolés, regex, fonctions courtes, messages de commit, refactor simple sur un seul fichier, explication rapide d'erreur.
+  - `qwen2.5-coder:3b` (~1,9 Go) : autocomplétion IDE (FIM), micro-transformations (JSON/CSV/SQL, formatage, extraction), résumés courts de logs/diffs.
+  - `qwen3-assistant` (`qwen3:8b`, réflexion activée) : synthèse, tri ou reformulation de textes/notes privés sans envoi cloud.
+  - `qwen3-parametrage` (`qwen3:8b`, réflexion activée) : questions rapides de config Windows 11 / PowerShell.
+  - `nomic-embed-text` (~274 Mo) : embeddings / RAG / recherche sémantique locale.
+- **Ne jamais l'utiliser pour** : dev multi-fichiers, choix d'architecture, bugs complexes, relecture critique avant commit/PR, textes finaux importants. Vérifier systématiquement sa sortie avant de l'appliquer.
+- **Appel API** : `POST http://127.0.0.1:11434/api/generate` (`model`, `prompt`, `stream: false`).
+
 ## Skills installés (référence : `GoogleDrive/AI-Config-Sync/SKILLS-INSTALLES.md`)
 
 - **Ponytail (`ponytail`)** : `ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `ponytail-review`.  
