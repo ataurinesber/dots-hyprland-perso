@@ -256,8 +256,7 @@
             "memoryWarningThreshold": 95,
             "swapWarningThreshold": 85
         },
-        "screenList": [
-        ],
+        "screenList": [],
         "showBackground": true,
         "tooltips": {
             "clickToShow": false
@@ -327,18 +326,16 @@
         "height": 60,
         "hoverRegionHeight": 2,
         "hoverToReveal": true,
-        "ignoredAppRegexes": [
-        ],
+        "ignoredAppRegexes": [],
         "monochromeIcons": false,
         "pinnedApps": [
             "org.kde.dolphin",
-            "com.anthropic.Claude",
-            "antigravity",
             "zen",
+            "com.t3tools.T3Code",
+            "com.vscodium.codium",
             "kitty",
             "discord",
-            "spotifast",
-            "com.vscodium.codium"
+            "spotifast"
         ],
         "pinnedOnStartup": true
     },

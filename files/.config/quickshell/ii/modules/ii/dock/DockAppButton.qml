@@ -18,7 +18,11 @@ DockButton {
     property bool appIsActive: appToplevel.toplevels.find(t => (t.activated == true)) !== undefined
 
     readonly property bool isSeparator: appToplevel.appId === "SEPARATOR"
-    property var desktopEntry: DesktopEntries.heuristicLookup(appToplevel.appId)
+    property int desktopEntriesVersion: 0
+    readonly property var desktopEntry: {
+        void root.desktopEntriesVersion;
+        return appToplevel?.appId ? DesktopEntries.heuristicLookup(appToplevel.appId) : null;
+    }
     enabled: !isSeparator
     implicitWidth: isSeparator ? 1 : implicitHeight - topInset - bottomInset
 
@@ -26,7 +30,7 @@ DockButton {
         target: DesktopEntries
 
         function onApplicationsChanged() {
-            root.desktopEntry = DesktopEntries.heuristicLookup(appToplevel.appId);
+            root.desktopEntriesVersion++;
         }
     }
 
@@ -63,7 +67,8 @@ DockButton {
 
     onClicked: {
         if (appToplevel.toplevels.length === 0) {
-            root.desktopEntry?.execute();
+            const entry = appToplevel?.appId ? DesktopEntries.heuristicLookup(appToplevel.appId) : null;
+            entry?.execute();
             return;
         }
         lastFocused = (lastFocused + 1) % appToplevel.toplevels.length
@@ -71,7 +76,8 @@ DockButton {
     }
 
     middleClickAction: () => {
-        root.desktopEntry?.execute();
+        const entry = appToplevel?.appId ? DesktopEntries.heuristicLookup(appToplevel.appId) : null;
+        entry?.execute();
     }
 
     altAction: () => {
